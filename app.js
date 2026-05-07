@@ -130,7 +130,9 @@ function highlightLadder() {
 }
 
 function fmtPts(n) {
-  return n >= 1000 ? (n / 1000).toLocaleString('et-EE') + ' 000' : n.toString();
+  if (n === 1000000) return '1 000 000';
+  if (n >= 1000)     return (n / 1000) + ' 000';
+  return n.toString();
 }
 
 // ─── Display question ─────────────────────────────────────────
@@ -222,13 +224,12 @@ function endGame(won, wrongIndex) {
     ? 'Sa vastasid kõigile 15 küsimusele õigesti!'
     : `Vale vastus küsimusel ${state.questionIndex + 1}.`;
 
-  const scoreStr = finalScore.toLocaleString('et-EE') + (won ? '' : ' punkti turvatasemelt');
-  document.getElementById('result-score').textContent = finalScore.toLocaleString('et-EE');
+  document.getElementById('result-score').textContent = fmtPts(finalScore);
 
   const levelInfo = won
     ? '15 / 15 õiget vastust'
     : (finalScore > 0
-        ? `Langeb turvatasemele: ${finalScore.toLocaleString('et-EE')} punkti`
+        ? `Langeb turvatasemele: ${fmtPts(finalScore)} punkti`
         : 'Kahjuks pole ühtegi turvataset saavutatud');
   document.getElementById('result-level-info').textContent = levelInfo;
 
