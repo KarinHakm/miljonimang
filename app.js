@@ -1,7 +1,7 @@
-/* ============================================================
-   MILJONIMÄNG – Static frontend, no server required
-   Questions come from pre-generated JSON banks in input/*/questions.json
-   ============================================================ */
+// ============================================================
+// MILJONIMÄNG – Static frontend, no server required
+// Questions come from pre-generated JSON banks in input/NNN/questions.json
+// ============================================================
 
 const POINT_VALUES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
 const SAFE_INDICES = [4, 9, 14]; // 0-based: levels 5, 10, 15
