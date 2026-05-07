@@ -1,70 +1,43 @@
-const STORAGE_KEY = 'todo_items';
+const container = document.getElementById('container');
 
-function loadTodos() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  return raw ? JSON.parse(raw) : [];
-}
+async function loadData() {
+  container.textContent = 'Laen andmeid…';
 
-function saveTodos(todos) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-}
+  try {
+    const response = await fetch('./data.json');
 
-function renderTodos(todos) {
-  const list = document.getElementById('todoList');
-  list.innerHTML = '';
+    if (!response.ok) {
+      throw new Error(`HTTP viga: ${response.status}`);
+    }
 
-  todos.forEach((todo, index) => {
-    const li = document.createElement('li');
-    li.className = todo.done ? 'done' : '';
+    const data = await response.json();
 
-    const span = document.createElement('span');
-    span.textContent = todo.text;
-    span.addEventListener('click', () => toggleTodo(index));
+    if (data.length === 0) {
+      container.textContent = 'Andmeid ei leitud.';
+      return;
+    }
 
-    const deleteBtn = document.createElement('button');
-    deleteBtn.textContent = '🗑';
-    deleteBtn.className = 'delete-btn';
-    deleteBtn.addEventListener('click', () => deleteTodo(index));
+    container.innerHTML = '';
 
-    li.appendChild(span);
-    li.appendChild(deleteBtn);
-    list.appendChild(li);
-  });
-}
+    data.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
 
-function addTodo() {
-  const input = document.getElementById('todoInput');
-  const text = input.value.trim();
+      const title = document.createElement('h2');
+      title.textContent = item.name;
 
-  if (!text) {
-    alert('Ülesande tekst ei tohi olla tühi!');
-    return;
+      const desc = document.createElement('p');
+      desc.textContent = item.description;
+
+      card.appendChild(title);
+      card.appendChild(desc);
+      container.appendChild(card);
+    });
+
+  } catch (err) {
+    container.textContent = 'Andmete laadimine ebaõnnestus. Kontrolli konsooli.';
+    console.error(err);
   }
-
-  const todos = loadTodos();
-  todos.push({ text, done: false });
-  saveTodos(todos);
-  renderTodos(todos);
-  input.value = '';
 }
 
-function toggleTodo(index) {
-  const todos = loadTodos();
-  todos[index].done = !todos[index].done;
-  saveTodos(todos);
-  renderTodos(todos);
-}
-
-function deleteTodo(index) {
-  const todos = loadTodos();
-  todos.splice(index, 1);
-  saveTodos(todos);
-  renderTodos(todos);
-}
-
-document.getElementById('addBtn').addEventListener('click', addTodo);
-document.getElementById('todoInput').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') addTodo();
-});
-
-renderTodos(loadTodos());
+loadData();

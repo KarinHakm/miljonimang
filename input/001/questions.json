@@ -47,10 +47,10 @@
       "difficulty": "easy",
       "question": "Mida teeb `event.preventDefault()` vormi submit-sündmuse juures?",
       "options": [
-        "Kustutab vormi andmed",
-        "Muudab vormi stiili",
-        "Saadab andmed serverile",
-        "Takistab lehe vaikimisi uuendamist pärast vormi saatmist"
+        "Lähtestab vormi sisendandmed",
+        "Rakendab sisendi CSS valideerimise",
+        "Saadab andmed serverile päringuna",
+        "Peatab lehe vaikimisi uuendamise"
       ],
       "correctIndex": 3,
       "hint": "Ilma selle käsuta uueneb leht peale nupu vajutamist – mõtle, mida see takistab.",
@@ -75,10 +75,10 @@
       "difficulty": "easy",
       "question": "Mida teeb `document.getElementById('num1')` funktsioon?",
       "options": [
-        "Loob uue HTML-elemendi id-ga 'num1'",
-        "Kustutab elemendi id-ga 'num1'",
-        "Muudab elemendi 'num1' värvi",
-        "Tagastab viite HTML-elemendile, mille id on 'num1'"
+        "Loob uue elemendi id väärtusega 'num1'",
+        "Kustutab elemendi 'num1' lehelt",
+        "Muudab elemendi 'num1' stiiliomadusi",
+        "Tagastab viite elemendile id-ga 'num1'"
       ],
       "correctIndex": 3,
       "hint": "Funktsioon 'get' tähendab 'saada' – see otsib midagi, mitte ei loo.",
@@ -89,10 +89,10 @@
       "difficulty": "easy",
       "question": "Milleks kasutatakse `<select>` elementi selles rakenduses?",
       "options": [
-        "Tulemuse kuvamiseks",
-        "Numbrisisendi vastuvõtmiseks",
+        "Arvutustulemuse kuvamiseks lehel",
+        "Numbriliste väärtuste sisestamiseks",
         "Lehekülje pealkirja kuvamiseks",
-        "Kasutaja valitud matemaatilise tehte valimiseks"
+        "Matemaatilise tehte valimiseks"
       ],
       "correctIndex": 3,
       "hint": "Vaata index.html-i ja otsi `<select>` elementi – mida see võimaldab kasutajal teha?",
@@ -147,7 +147,7 @@
       "options": [
         "Sest HTML-vormid ei toeta numbreid",
         "Sest JavaScript ei saa stringidega midagi teha",
-        "Sest input.value on string ja '2'+'3' annab '23', mitte 5",
+        "Sest input.value on alati string, mitte number",
         "Sest CSS nõuab seda enne kuvamist"
       ],
       "correctIndex": 2,
@@ -160,9 +160,9 @@
       "question": "Mida peaks tegema, kui kasutaja üritab jagada nulliga?",
       "options": [
         "Kuvada tulemusena 'Infinity'",
-        "Lihtsalt ignoreerida ja mitte midagi kuvada",
-        "Kuvada veateade ja mitte kuvada arvutustulemust",
-        "Sulgeda brauseriaken"
+        "Jätkata arvutamist ja mitte midagi kuvada",
+        "Kuvada veateade ja mitte arvutustulemust",
+        "Jätkata arvutamist vaikeväärtusega 0"
       ],
       "correctIndex": 2,
       "hint": "Nulliga jagamine on matemaatiliselt määratlemata – kasutaja peab saama sellest teada.",
@@ -187,10 +187,10 @@
       "difficulty": "medium",
       "question": "Kuidas teisendatakse tulemus ekraanile kuvamiseks ilma lehe uuendamiseta?",
       "options": [
-        "window.location.reload() abil",
-        "Muutes DOM-elemendi .textContent või .innerHTML omadust",
-        "document.write() abil, mis kirjutab üle kogu lehe",
-        "Saates andmed serverile ja laadides lehe uuesti"
+        "window.location.reload() kaudu",
+        "Muutes DOM-elemendi .textContent omadust",
+        "document.write() kaudu, mis kirjutab lehe üle",
+        "Saates andmed serverile ja uuendades lehte"
       ],
       "correctIndex": 1,
       "hint": "DOM-manipulatsioon tähendab HTML-elemendi sisu muutmist JavaScripti abil.",
@@ -231,7 +231,7 @@
       "options": [
         "Brauser nõuab seda standardi järgi",
         "Eraldi failid laadivad alati kiiremini",
-        "See muudab koodi loetavamaks, hooldatavamaks ja meeskonnatöö lihtsamaks",
+        "See parandab koodi loetavust ja hooldatavust",
         "See on nõutud ainult suuremates projektides"
       ],
       "correctIndex": 2,
@@ -271,10 +271,10 @@
       "difficulty": "medium",
       "question": "Mida teeb `switch` avaldis selles lahenduses?",
       "options": [
-        "Kontrollib valitud tehte väärtust ja täidab vastava arvutusloogika",
-        "Lülitab CSS-i stiili sisse ja välja",
-        "Vahetab HTML-elementide järjekorda",
-        "Loeb localStorage'ist andmeid"
+        "Kontrollib tehte väärtust ja täidab vastava loogika",
+        "Lülitab CSS-i stiili dünaamiliselt sisse ja välja",
+        "Vahetab HTML-elementide järjestust lehel",
+        "Loeb ja kirjutab localStorage andmeid"
       ],
       "correctIndex": 0,
       "hint": "switch kontrollib ühte muutujat mitme erineva väärtuse vastu.",
@@ -285,10 +285,10 @@
       "difficulty": "hard",
       "question": "Milline turvarisk tekib, kui kasutaja sisend lisataks otse `innerHTML`-i kaudu tulemusse?",
       "options": [
-        "XSS (Cross-Site Scripting) – brauser täidab kasutaja sisestatud koodi",
-        "SQL Injection – andmebaas saab ründe",
-        "CSRF – päring tehakse teise kasutaja nimel",
-        "Buffer overflow – mälu läheb üle"
+        "XSS – brauser täidab sisestatud skriptikoodi",
+        "SQL Injection – andmebaas manipuleeritakse",
+        "CSRF – päring tehakse kasutaja nimel",
+        "Buffer overflow – mälu kirjutatakse üle"
       ],
       "correctIndex": 0,
       "hint": "innerHTML interpreteerib HTML-i ja JavaScripti – mis juhtub, kui kasutaja sisestab `<script>alert('hack')</script>`?",
@@ -299,10 +299,10 @@
       "difficulty": "hard",
       "question": "Miks annab `0.1 + 0.2` JavaScriptis tulemuse `0.30000000000000004`?",
       "options": [
-        "IEEE 754 ujukoma standardist tulenev binaaresituse täpsusviga",
-        "JavaScript on kehva programmeerimiskeel",
-        "parseFloat() funktsioon lisab viimased numbrid",
-        "Brauser arvutab valesti aeglase protsessori tõttu"
+        "IEEE 754 ujukoma standard ei suuda esitada 0.1 täpselt",
+        "JavaScriptil puudub täpne aritmeetikateek",
+        "parseFloat() ümardab tulemuse protsessori käsuga",
+        "Brauser arvutab murdarve kümnendsüsteemis"
       ],
       "correctIndex": 0,
       "hint": "Kuidas arvuti esitab murdarvusid kahendkoodis – kas kõik kümnendfraktsioonid on täpselt esitatavad?",
@@ -313,10 +313,10 @@
       "difficulty": "hard",
       "question": "Kuidas parandada kalkulaatorit nii, et see käsitleks ka juhtumit, kui kasutaja sisestab arvu asemel tähe?",
       "options": [
-        "Kasutada type='text' inputil ja ignoreerida viga",
-        "Kasutada isNaN() kontrolli pärast parseFloat()-i ja kuvada veateade",
-        "Kasutada try-catch blokki parseFloat() ümber",
-        "Keelata klaviatuur CSS-iga (pointer-events: none)"
+        "Kasutada type='text' ja ignoreerida valed sisendid",
+        "Kontrollida isNaN() abil ja kuvada veateade",
+        "Pakkida parseFloat() try-catch blokki",
+        "Keelata klaviatuur CSS pointer-events abil"
       ],
       "correctIndex": 1,
       "hint": "parseFloat('abc') tagastab NaN – kuidas seda tuvastada?",
@@ -327,10 +327,10 @@
       "difficulty": "hard",
       "question": "Miks on `===` operaator parem kui `==` JavaScriptis?",
       "options": [
-        "=== kontrollib nii väärtust kui tüüpi, == teeb automaatse tüübiteisenduse, mis võib anda ootamatuid tulemusi",
-        "=== on kiirem täitmise poolest",
-        "== töötab ainult stringidega",
-        "=== on uuem syntax, mis töötab ainult ES6+"
+        "=== ei tee tüübiteisendust, == teeb",
+        "=== on täitmisajalt kiirem kui ==",
+        "== kehtib ainult stringide võrdlemisel",
+        "=== on lisatud ES6 standardiga"
       ],
       "correctIndex": 0,
       "hint": "Proovi konsoolis: 0 == false – mis tulemus tuleb? Proovi 0 === false.",
@@ -342,8 +342,8 @@
       "question": "Kuidas lisada kalkulaatorile klaviatuuriga arvutamise tugi (Enter klahv)?",
       "options": [
         "Lisada window.onkeypress = calculate",
-        "Lisada document.addEventListener('keydown', e => { if (e.key === 'Enter') form.requestSubmit() })",
-        "Submit-nupp reageerib automaatselt Enter-klahvile, lisatöö pole vajalik",
+        "Lisada keydown-kuulaja, mis kutsub requestSubmit()",
+        "Enter toimib automaatselt HTML-vormi submit-nupuga",
         "Kasutada HTML accesskey atribuuti"
       ],
       "correctIndex": 2,
@@ -355,10 +355,10 @@
       "difficulty": "hard",
       "question": "Mis on `const` ja `let` kasutamise eelis `var`-i ees?",
       "options": [
-        "const ja let on kiiremad täitmise poolest",
+        "const ja let täidavad käsud kiiremini",
         "var ei tööta kaasaegsetes brauserites",
         "const ja let toetavad rohkem andmetüüpe",
-        "const ja let on plokiulatusega, vähendades globaalset olekut ja ulatusega seotud vigu"
+        "const ja let on plokiulatusega, var funktsiooniulatusega"
       ],
       "correctIndex": 3,
       "hint": "Mõtle ulatusele (scope) – var on funktsiooniga, const/let on plokiga.",
@@ -369,9 +369,9 @@
       "difficulty": "hard",
       "question": "Kuidas muuta kalkulaator ligipääsetavamaks (accessibility) ekraanilugejate kasutajatele?",
       "options": [
-        "Lisada suuremad fondid CSS-iga",
-        "Kasutada ainult klahvistikupõhist navigatsiooni",
-        "Lisada ARIA atribuudid (aria-label, aria-live) ja tagada semantiline HTML-struktuur",
+        "Lisada suuremad fondid ja kontrastsem värvipalett",
+        "Toetada ainult klahvistikupõhist navigatsiooni",
+        "Lisada ARIA atribuudid ja semantiline HTML-struktuur",
         "Ligipääsetavus pole veebirakendustele oluline"
       ],
       "correctIndex": 2,
@@ -383,9 +383,9 @@
       "difficulty": "hard",
       "question": "Miks on selles lahenduses `calculate()` eraldi funktsioon, mitte loogika otse submit-kuulaja sees?",
       "options": [
-        "Brauser nõuab seda",
-        "Eraldi funktsioon töötab kiiremini",
-        "See võimaldab loogika eraldamist ja unit-testide kirjutamist ilma DOM-ita",
+        "Brauser nõuab funktsioonide eraldamist",
+        "Eraldi funktsioon täidab käsud kiiremini",
+        "See võimaldab loogika testida ilma DOM-ita",
         "See on kohustuslik ES6 standardis"
       ],
       "correctIndex": 2,
@@ -397,10 +397,10 @@
       "difficulty": "hard",
       "question": "Millist probleemi võib tekitada `innerHTML = result` kasutamine `textContent = result` asemel?",
       "options": [
-        "innerHTML on aeglasem",
+        "innerHTML on aeglasem kui textContent",
         "textContent ei tööta vanades brauserites",
-        "innerHTML kustutab eelmised elemendid",
-        "innerHTML parsib stringi HTML-ina, lubades XSS-rünnakuid, textContent kuvab teksti sõna-sõnalt"
+        "innerHTML kustutab kõik eelmised elemendid",
+        "innerHTML parsib HTML-ina ja lubab XSS-rünnakuid"
       ],
       "correctIndex": 3,
       "hint": "Kui result sisaldab `<script>` silti, siis mis juhtub kummagi puhul?",
@@ -411,9 +411,9 @@
       "difficulty": "hard",
       "question": "Kuidas testida `calculate()` funktsiooni automaatselt, ilma brauserit käivitamata?",
       "options": [
-        "Kirjutada unit-testid (nt Jest raamistikuga) ja käivitada Node.js-is",
+        "Kirjutada unit-testid Jest raamistikuga",
         "Kasutada Chrome DevTools konsooli käsitsi",
-        "Kasutada CSS validaatorit",
+        "Kasutada CSS validaatorit automaatselt",
         "Automaatne testimine pole JavaScriptis võimalik"
       ],
       "correctIndex": 0,

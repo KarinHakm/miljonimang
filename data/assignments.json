@@ -14,13 +14,24 @@
   },
   {
     "id": "002",
-    "title": "To-do nimekiri localStorage'iga",
-    "description": "Ülesanete haldamise rakendus, mis salvestab andmed brauseri localStorage'i.",
+    "title": "JSON-andmete kuvamine",
+    "description": "fetch() API abil JSON-andmete laadimine ja dünaamiline kuvamine DOM-is.",
     "assignmentFile": "input/002/assignment.md",
     "solutionFiles": [
       { "name": "app.js", "path": "input/002/app.js" }
     ],
     "questionsFile": "input/002/questions.json",
+    "tags": ["JavaScript", "fetch", "JSON", "DOM", "async"]
+  },
+  {
+    "id": "003",
+    "title": "To-do nimekiri localStorage'iga",
+    "description": "Ülesanete haldamise rakendus, mis salvestab andmed brauseri localStorage'i.",
+    "assignmentFile": "input/003/assignment.md",
+    "solutionFiles": [
+      { "name": "app.js", "path": "input/003/app.js" }
+    ],
+    "questionsFile": "input/003/questions.json",
     "tags": ["JavaScript", "localStorage", "JSON", "DOM"]
   }
 ]

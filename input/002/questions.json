@@ -3,422 +3,422 @@
     {
       "id": "002_e_01",
       "difficulty": "easy",
-      "question": "Mis on `localStorage` brauseris?",
+      "question": "Mis on `fetch()` JavaScriptis?",
       "options": [
-        "Serveri andmebaas, mis salvestab kasutaja andmed",
-        "JavaScript massiiv, mis tühjendatakse igal lehe laadimisel",
-        "CSS muutujate salvestamise koht",
-        "Brauseri sisseehitatud võtme-väärtuse salvestussüsteem, mis püsib ka pärast lehe sulgemist"
+        "Funktsioon, mis salvestab andmeid localStorage'i",
+        "Funktsioon, mis laeb andmeid võrgust ja tagastab Promise'i",
+        "CSS-i meetod lehekülje sisu laadimiseks",
+        "HTML-atribuut piltide laadimiseks"
       ],
-      "correctIndex": 3,
-      "hint": "localStorage on klientpoolne salvestus – andmed on brauseris, mitte serveris.",
-      "explanation": "localStorage on brauseri sisseehitatud salvestusmehhanisms, mis säilitab andmeid võtme-väärtuse paaridena. Andmed püsivad ka pärast brauseri sulgemist, erinevalt sessionStorage'ist."
+      "correctIndex": 1,
+      "hint": "fetch() on sisseehitatud brauseri API – mida see teeb võrgu ja andmetega?",
+      "explanation": "fetch() on brauseri sisseehitatud funktsioon, mis saadab HTTP-päringu ja tagastab Promise'i. See asendab vanema XMLHttpRequest API-t ning toetab nii GET-, POST- kui muid päringutüüpe."
     },
     {
       "id": "002_e_02",
       "difficulty": "easy",
-      "question": "Millist meetodit kasutatakse andmete salvestamiseks `localStorage`'i?",
+      "question": "Mida teeb `response.json()` meetod?",
       "options": [
-        "localStorage.save(key, value)",
-        "localStorage.store(key, value)",
-        "localStorage.setItem(key, value)",
-        "localStorage.put(key, value)"
+        "Teisendab JavaScripti objekti JSON-stringiks",
+        "Saadab JSON-andmed serverile",
+        "Parsib HTTP-vastuse keha JSON-iks ja tagastab Promise'i",
+        "Kuvab JSON-i brauseri konsoolis"
       ],
       "correctIndex": 2,
-      "hint": "Meetodi nimi sisaldab sõna 'set' (seadista) ja 'Item' (kirje).",
-      "explanation": "localStorage.setItem(key, value) salvestab väärtuse antud võtme alla. Mõlemad parameetrid peavad olema stringid – objektide salvestamiseks kasutatakse JSON.stringify()."
+      "hint": "response.json() loeb vastuse keha – mida see selle sisuga teeb?",
+      "explanation": "response.json() loeb HTTP-vastuse keha ja parsib selle JavaScripti objektiks või massiiviks. Kuna see on asünkroonne, tagastab see Promise'i – seega on vaja await-i: const data = await response.json()."
     },
     {
       "id": "002_e_03",
       "difficulty": "easy",
-      "question": "Millist meetodit kasutatakse andmete lugemiseks `localStorage`'ist?",
+      "question": "Mida tähendab `async` märksõna funktsiooni ees?",
       "options": [
-        "localStorage.getItem(key)",
-        "localStorage.readItem(key)",
-        "localStorage.fetch(key)",
-        "localStorage.load(key)"
+        "Funktsioon käivitub eraldi protsessis",
+        "Funktsioon on kiirem kui tavaline funktsioon",
+        "Funktsioon tagastab alati Promise'i ja lubab `await` kasutamist",
+        "Funktsioon ei saa parameetreid vastu võtta"
       ],
-      "correctIndex": 0,
-      "hint": "Meetodi nimi sisaldab sõna 'get' (hangi) ja 'Item' (kirje).",
-      "explanation": "localStorage.getItem(key) tagastab salvestatud väärtuse stringina. Kui võtit ei eksisteeri, tagastab null. JSON.parse() on vaja, et string tagasi objektiks teisendada."
+      "correctIndex": 2,
+      "hint": "async lubab funktsiooni sees kasutada spetsiaalset märksõna – millist?",
+      "explanation": "async märksõna muudab funktsiooni asünkroonseks: see tagastab automaatselt Promise'i ja lubab sees kasutada await-i. Ilma async-ita annab await-i kasutamine süntaksivea."
     },
     {
       "id": "002_e_04",
       "difficulty": "easy",
-      "question": "Mida teeb `JSON.stringify()` funktsioon?",
+      "question": "Mida tähendab `await` märksõna `fetch()` ees?",
       "options": [
-        "Loeb JSON faili kettalt",
-        "Valideerib JSON-i süntaksi",
-        "Teisendab JavaScripti objekti või massiivi JSON-stringiks",
-        "Parsib JSON-i HTML-iks"
+        "Käivitab fetch() kaks korda",
+        "Peatab funktsiooni täitmise kuni Promise lahendub ja tagastab tulemuse",
+        "Muudab fetch() sünkroonseks kogu rakenduse jaoks",
+        "Salvestab vastuse vahemällu"
       ],
-      "correctIndex": 2,
-      "hint": "stringify = 'stringiks teisendamine' – mida see meetod teeb objektiga?",
-      "explanation": "JSON.stringify() teisendab JavaScripti objekti ([{text:'todo', done:false}]) JSON-formaadis tekstistringiks ('[{\"text\":\"todo\",\"done\":false}]'). See on vajalik, kuna localStorage salvestab ainult stringe."
+      "correctIndex": 1,
+      "hint": "await tähendab 'oota' – mida täpselt oodatakse?",
+      "explanation": "await peatab async funktsiooni täitmise seni, kuni Promise lahendub (resolve) ja tagastab selle väärtuse. Ilma await-ita saaks muutujasse Promise-objekti, mitte tegelikud andmed."
     },
     {
       "id": "002_e_05",
       "difficulty": "easy",
-      "question": "Mida teeb `JSON.parse()` funktsioon?",
+      "question": "Mis on JSON?",
       "options": [
-        "Teisendab JavaScripti objekti JSON-stringiks",
-        "Teisendab JSON-stringi tagasi JavaScripti objektiks või massiivist",
-        "Kustutab JSON-andmed localStorage'ist",
-        "Saadab JSON andmed serverile"
+        "JavaScripti teek andmete visualiseerimiseks",
+        "Brauseri sisseehitatud andmebaas",
+        "Teksti­põhine andmevahetus­formaat, mis põhineb JavaScripti objekti süntaksil",
+        "HTTP-päringute protokoll"
       ],
-      "correctIndex": 1,
-      "hint": "parse = 'sõeluda, lahti mõtestada' – see on vastupidine stringify()-le.",
-      "explanation": "JSON.parse() teisendab JSON-tekstistringi tagasi JavaScripti andmestruktuuriks. Näiteks JSON.parse('[{\"text\":\"todo\"}]') annab [{text:'todo'}] massiivi, millega saame töötada."
+      "correctIndex": 2,
+      "hint": "JSON = JavaScript Object Notation – mis see lühend ütleb?",
+      "explanation": "JSON (JavaScript Object Notation) on tekstipõhine formaat andmete salvestamiseks ja edastamiseks. See on keelest sõltumatu, kuid sobib hästi JavaScriptiga, kuna põhineb selle objekti ja massiivi süntaksil."
     },
     {
       "id": "002_e_06",
       "difficulty": "easy",
-      "question": "Miks on selles rakenduses kasutuses `todos.push({ text, done: false })`?",
+      "question": "Mis on Promise JavaScriptis?",
       "options": [
-        "Push kustutab massiivi viimase elemendi",
-        "Push salvestab massiivi localStorage'i",
-        "Push teisendab massiivi stringiks",
-        "Push lisab uue ülesande objekti massiivi lõppu"
+        "Funktsioon, mis käivitub kohe",
+        "Objekt, mis esindab tulevikus valmivat (või ebaõnnestuvat) operatsiooni",
+        "Massiiv, mis salvestab andmed järjekorras",
+        "Brauseri turvapoliitika"
       ],
-      "correctIndex": 3,
-      "hint": "push() on massiivi meetod – mida see tavaliselt teeb?",
-      "explanation": "Array.push() lisab ühe või mitu elementi massiivi lõppu. Siin lisatakse uus objekt {text: sisestatu, done: false} ülesannete massiivi, seejärel salvestatakse uuendatud massiiv localStorage'i."
+      "correctIndex": 1,
+      "hint": "Promise tähendab 'lubadus' – lubadus millegi kohta, mis juhtub tulevikus.",
+      "explanation": "Promise on objekt, mis esindab asünkroonse operatsiooni lõpptulemust. Sellel on kolm olek: pending (ootel), fulfilled (õnnestunud) ja rejected (ebaõnnestunud). fetch() tagastab Promise'i."
     },
     {
       "id": "002_e_07",
       "difficulty": "easy",
-      "question": "Mis juhtub ülesannetega, kui kasutaja sulgeb brauseri ja avab selle uuesti?",
+      "question": "Kuidas lisada fetch()-iga laaditud andmete põhjal uus element lehele?",
       "options": [
-        "Kõik ülesanded on kadunud",
-        "Kõik ülesanded on alles, kuna need on salvestatud localStorage'i",
-        "Ainult märgitud ülesanded säilivad",
-        "Ülesanded salvestatakse automaatselt serverisse"
+        "Kasutada fetch.render() meetodit",
+        "Andmed ilmuvad lehele automaatselt",
+        "Luua DOM-element ja lisada see ise lehele",
+        "Kasutada JSON.display() funktsiooni"
       ],
-      "correctIndex": 1,
-      "hint": "localStorage ja sessionStorage erinevad selles osas.",
-      "explanation": "localStorage andmed püsivad brauseri sulgemisel ja uuesti avamisel. Rakenduse käivitumisel kutsutakse renderTodos(loadTodos()), mis laadib salvestatud andmed ja kuvab need kohe."
+      "correctIndex": 2,
+      "hint": "fetch() annab andmed – kuidas sa tavaliselt JavaScriptiga elemente DOM-i lisad?",
+      "explanation": "fetch() annab andmed, kuid nende kuvamine on arendaja ülesanne. Tuleb luua DOM-elemendid (createElement või innerHTML) ja lisada need olemasolevasse DOM-puusse (appendChild, append jne)."
     },
     {
       "id": "002_e_08",
       "difficulty": "easy",
-      "question": "Miks peab tühja ülesande lisamine olema blokeeritud?",
+      "question": "Mida tähendab HTTP staatuskood 200?",
       "options": [
-        "JavaScript ei saa tühja stringi salvestada",
-        "localStorage ei toeta tühje kirjeid",
-        "Brauser ei luba tühje vorme saata",
-        "Tühi ülesanne on kasutajale kasutu ja võib tekitada segadust"
+        "Päring ebaõnnestus",
+        "Leht pole leitud",
+        "Päring õnnestus",
+        "Server on ülekoormatud"
       ],
-      "correctIndex": 3,
-      "hint": "Mõtle kasutajakogemuse perspektiivist – mis juhtuks, kui lubaksime tühje ülesandeid?",
-      "explanation": "Tühja ülesande lubamine tekitaks nimekirja sisutühjasid kirjeid, mis on kasutajale segadusttekitav. input.value.trim() eemaldab tühikud ja kontrollib, kas midagi sisulist on sisestatud."
+      "correctIndex": 2,
+      "hint": "200 on kõige tavalisem staatuskood – mida see tähendab?",
+      "explanation": "HTTP 200 OK tähendab, et päring õnnestus ja server saatis vastuse. response.ok on true, kui staatuskood on 200–299. Staatuskoodid 400–499 on kliendivead, 500–599 serveri vead."
     },
     {
       "id": "002_e_09",
       "difficulty": "easy",
-      "question": "Mida tähendab `.trim()` meetodi kasutamine sisendi peal?",
+      "question": "Mida teeb `forEach()` massiivil?",
       "options": [
-        "Lõikab teksti pooleks",
-        "Muudab teksti suureks täheks",
-        "Eemaldab teksti algusest ja lõpust tühikud",
-        "Kustutab kõik erimärgid"
+        "Tagastab uue massiivi teisendatud elementidega",
+        "Filtreerib massiivi elemendid tingimuse järgi",
+        "Käivitab antud funktsiooni korra iga massiivi elemendi jaoks",
+        "Liidab kõik massiivi elemendid üheks väärtuseks"
       ],
       "correctIndex": 2,
-      "hint": "trim = 'kärpima' – mida see tekstis kärpida võiks?",
-      "explanation": "String.trim() eemaldab tühikud (ja tabulaatorid, reavahetused) teksti algusest ja lõpust. '  ülesanne  '.trim() annab 'ülesanne'. See takistab kasutajal lisada ülesannet, mis koosneb ainult tühikutest."
+      "hint": "for + Each – käib läbi iga elemendi.",
+      "explanation": "forEach() käib massiivi läbi ja käivitab callback-funktsiooni iga elemendi jaoks. Erinevalt map()-ist ei tagasta see uut massiivi – seda kasutatakse kõrvalmõjude (nt DOM-i uuendamise) jaoks."
     },
     {
       "id": "002_e_10",
       "difficulty": "easy",
-      "question": "Mida teeb `todos.splice(index, 1)` kustutamise funktsioonis?",
+      "question": "Mida teeb `document.getElementById('container').innerHTML = ''`?",
       "options": [
-        "Lisab massiivi antud indeksile uue elemendi",
-        "Lõhub massiivi kaheks osaks",
-        "Eemaldab massiivist 1 elemendi antud indeksilt",
-        "Teisendab elemendi stringiks"
+        "Kustutab kogu lehe sisu",
+        "Tühjendab elemendi `container` sisu DOM-is",
+        "Eemaldab elemendi `container` DOM-ist",
+        "Loob uue elemendi nimega `container`"
       ],
-      "correctIndex": 2,
-      "hint": "splice(algus, kustutatavate arv) – siin kustutatakse 1 element.",
-      "explanation": "splice(index, 1) eemaldab massiivist täpselt 1 elemendi antud indeksi positsioonilt. Pärast kustutamist salvestatakse uuendatud massiiv localStorage'i ja kuvatakse uuesti."
+      "correctIndex": 1,
+      "hint": "innerHTML = '' – mida tähendab tühja stringi omistamine?",
+      "explanation": "innerHTML = '' eemaldab kõik alamelmendid ja teksti antud elemendi seest. Seda kasutatakse sageli enne uute andmete kuvamist, et eelmine sisu puhastada."
     },
     {
       "id": "002_m_01",
       "difficulty": "medium",
-      "question": "Miks kasutatakse `JSON.stringify()` enne `localStorage.setItem()`-i?",
+      "question": "Miks tuleb `fetch()` ees kasutada `await`?",
       "options": [
-        "Sest localStorage.setItem() nõuab Base64 kodeeringut",
-        "Sest localStorage salvestab ainult stringe – objekte ja massiive peab kõigepealt teisendama",
-        "Sest JSON.stringify() tihendab andmeid",
-        "Sest muidu tekib turvarisk"
+        "Muidu fetch() ei käivitu üldse",
+        "fetch() on asünkroonne – ilma await-ta jätkub kood kohe, enne kui vastus on saabunud",
+        "await muudab fetch() tulemuse stringiks",
+        "await on vajalik ainult POST-päringute puhul"
       ],
       "correctIndex": 1,
-      "hint": "Mida saab localStorage salvestada – objekti või stringi?",
-      "explanation": "localStorage toetab ainult string-tüüpi väärtusi. Kui proovida salvestada massiivi otse, teisendatakse see automaatselt stringiks [object Object], mis on kasutu. JSON.stringify() teeb täpse tekstilise esituse."
+      "hint": "Mis juhtub koodiga, mis järgneb fetch()-ile, kui me ei oota vastust?",
+      "explanation": "fetch() on asünkroonne – see ei blokeeri koodi täitmist. Ilma await-ta saaks järgnev kood kätte Promise-objekti, mitte tegelikud andmed. await ütleb: 'oota, kuni vastus saabub, ja alles siis jätka'."
     },
     {
       "id": "002_m_02",
       "difficulty": "medium",
-      "question": "Mis vahe on `localStorage` ja `sessionStorage` vahel?",
+      "question": "Kuidas kontrollida, kas `fetch()` päring õnnestus?",
       "options": [
-        "localStorage püsib brauseri sulgemise üle, sessionStorage kustutatakse vahelehe sulgemisel",
-        "Pole vahet, need on sünonüümid",
-        "localStorage on serveris, sessionStorage brauseris",
-        "sessionStorage mahub rohkem andmeid"
+        "Kontrollida `response.status === 'ok'`",
+        "Kontrollida `response.ok` — true kui staatus on 200–299",
+        "fetch() viskab erindi ise, kui päring ebaõnnestub",
+        "Kasutada `response.check()` meetodit"
       ],
-      "correctIndex": 0,
-      "hint": "session = seanss, ühe seansi jooksul.",
-      "explanation": "localStorage andmed püsivad kuni kasutaja need käsitsi kustutab. sessionStorage andmed kustutatakse automaatselt, kui kasutaja sulgeb vahelehe või brauseri. To-do rakenduses on localStorage õige valik püsivuse tagamiseks."
+      "correctIndex": 1,
+      "hint": "HTTP 404 või 500 ei ole võrguviga – kuidas fetch() neid käsitleb?",
+      "explanation": "fetch() viskab erindi ainult võrguvea korral (nt internet puudub). HTTP 404 või 500 puhul on Promise fulfilled, kuid response.ok on false. Seetõttu tuleb alati kontrollida: if (!response.ok) throw new Error(...)."
     },
     {
       "id": "002_m_03",
       "difficulty": "medium",
-      "question": "Mida teeb `renderTodos()` funktsioon pärast iga muudatust?",
+      "question": "Miks ei piisa `try/catch`-ist `fetch()`-i kõigi vigade püüdmiseks?",
       "options": [
-        "Tühjendab kogu nimekirja ja joonistab selle localStorage'i andmete põhjal täielikult uuesti",
-        "Lisab ainult uue ülesande nimekirja ilma eelmisi puutumata",
-        "Salvestab andmed serverisse",
-        "Valideerib sisestatud andmed"
+        "try/catch ei tööta async funktsioonides",
+        "fetch() viskab erindi ainult võrguvea korral, mitte HTTP 404/500 puhul",
+        "try/catch on async koodis liiga aeglane",
+        "fetch() ei toeta try/catch süntaksit"
       ],
-      "correctIndex": 0,
-      "hint": "Vaata renderTodos() algust – mida tehakse list.innerHTML-iga?",
-      "explanation": "list.innerHTML = '' tühjendab kogu nimekirja. Seejärel luuakse forEach-tsükliga iga ülesande jaoks uus li-element. See full-rerender lähenemine on lihtne, kuid suure nimekirja puhul ebaefektiivne."
+      "correctIndex": 1,
+      "hint": "Mis vahe on võrguveal ja HTTP veastaatuskoodil?",
+      "explanation": "try/catch püüab ainult erandid (nt võrk puudub, CORS blokeerib). HTTP 404 'Not Found' või 500 'Server Error' on edukad vastused võrgu mõttes – fetch() ei viskas erandit. Lahendus: try/catch + response.ok kontroll koos."
     },
     {
       "id": "002_m_04",
       "difficulty": "medium",
-      "question": "Miks laadib rakendus localStorage andmed lehe avamisel (renderTodos(loadTodos()))?",
+      "question": "Mis vahe on `response.json()` ja `response.text()` vahel?",
       "options": [
-        "Sest JavaScript nõuab seda",
-        "Et kasutaja näeks eelnevaid ülesandeid kohe, kui leht avaneb – ilma selleta oleks nimekiri alati tühi",
-        "Sest localStorage kustutab ennast ilma lugemiseta",
-        "Sest see kiidab koodi alla serverist"
+        "Pole vahet, mõlemad tagastavad sama tulemuse",
+        "response.json() parsib JSON-iks, response.text() tagastab tekstina",
+        "response.text() on kiirem, kuid vähem täpne",
+        "response.json() töötab ainult GET-päringutega"
       ],
       "correctIndex": 1,
-      "hint": "Mõtle, mis juhtuks, kui seda rida poleks – mis kasutaja näeks lehe avamisel?",
-      "explanation": "Ilma alglaadimisel renderTodos(loadTodos())-ta oleks nimekiri iga kord tühi, isegi kui localStorage sisaldab andmeid. See on rakenduse initsialiseerimise faas, mis seob salvestatud oleku ja UI ühendab."
+      "hint": "Mõtle, mis vormingus su andmed on – JSON või lihttekst?",
+      "explanation": "response.json() parsib vastuse automaatselt JavaScripti objektiks. response.text() tagastab puhta tekstistringi, mida saab edasi töödelda. Kui server saadab JSON-i, kasuta .json(). HTML, CSV või muu teksti jaoks kasuta .text()."
     },
     {
       "id": "002_m_05",
       "difficulty": "medium",
-      "question": "Kuidas toimib ülesande tehtuks märkimine (toggle) selles rakenduses?",
+      "question": "Kuidas näidata kasutajale laadimise olekut `fetch()` ajal?",
       "options": [
-        "Ülesanne kustutatakse ja lisatakse uuesti 'tehtud' kategooriasse",
-        "Loetakse localStorage'ist, pööratakse done-välja väärtus ümber, salvestatakse ja renderdatakse uuesti",
-        "Muudetakse ainult CSS klassi, ilma andmeid muutmata",
-        "Saadetakse serverile päring"
+        "fetch() kuvab laadimise indikaatori automaatselt",
+        "Kasutada window.loading = true",
+        "Näidata laadimistekst enne fetch()-i ja peita see pärast",
+        "Laadimise olek pole veebirakendustes vajalik"
       ],
-      "correctIndex": 1,
-      "hint": "Vaata toggleTodo() funktsiooni – mitu sammu see teeb?",
-      "explanation": "toggleTodo(): 1) laeb localStorage'ist kõik todos 2) muudab todos[index].done = !todos[index].done (pöörab boolean ümber) 3) salvestab muudetud massiivi 4) renderdab uuesti. See on korrektne single source of truth lähenemine."
+      "correctIndex": 2,
+      "hint": "Mõtle, millal kasutaja ootab ja millal andmed on käes.",
+      "explanation": "Hea UX nõuab laadimise indikaatorit: enne fetch()-i näita teksti 'Laen andmeid…', pärast andmete kuvamist peida see. Näiteks: container.textContent = 'Laen…'; const data = await fetch(...); container.innerHTML = '';"
     },
     {
       "id": "002_m_06",
       "difficulty": "medium",
-      "question": "Miks kasutab rakendus `document.createElement()` ülesannete kuvamiseks, mitte innerHTML-i?",
+      "question": "Mida teeb `Array.map()` ja millal on see kasulik JSON-andmete kuvamisel?",
       "options": [
-        "createElement on kiirem kui innerHTML",
-        "innerHTML ei tööta li-elementidega",
-        "createElement'iga loodud elementidele saab otse addEventListener-iga sündmusi lisada enne DOM-i lisamist",
-        "Sest CSS ei toeta innerHTML-i"
+        "Muudab massiivi objektiks",
+        "Filtreerib massiivi elemendid tingimuse järgi",
+        "Loob uue massiivi, kus iga element on teisendatud",
+        "Sorteerib massiivi elemendid"
       ],
       "correctIndex": 2,
-      "hint": "Milleks on vaja töötavaid sündmuste kuulajaid igale ülesande elemendile?",
-      "explanation": "createElement() loob elemendid, millele saab kohe addEventListener lisada (click toggle, click delete). Kuigi innerHTML oleks lühem, vajaks see sündmuste delegatsiooni (event delegation) ja on XSS-ile vastuvõtlikum, kui sisend ei ole puhastatud."
+      "hint": "map() = teisenda iga element – nt objekt → HTML-string.",
+      "explanation": "map() loob uue massiivi, kus iga element on teisendatud. JSON-andmete kuvamisel: data.items.map(item => `<li>${item.name}</li>`).join('') teisendab objekte HTML-stringideks, mida saab innerHTML-i kaudu kuvada."
     },
     {
       "id": "002_m_07",
       "difficulty": "medium",
-      "question": "Mida kontrollib `if (!text)` tühja sisendi blokeerimiseks?",
+      "question": "Miks on `textContent` turvalisem kui `innerHTML` kasutaja sisendist pärit andmete kuvamisel?",
       "options": [
-        "Kas tekst on täpselt null",
-        "Kas tekst on undefined",
-        "Kas tekst sisaldab tühikuid",
-        "Kas tekst on falsy – tühi string, null, undefined, 0 jne"
+        "textContent on kiirem kui innerHTML",
+        "innerHTML ei tööta dünaamiliste elementidega",
+        "textContent kuvab puhta tekstina, innerHTML parsib HTML-ina",
+        "innerHTML töötab ainult serveripoolse renderimisega"
       ],
-      "correctIndex": 3,
-      "hint": "JavaScriptis on mitu väärtust, mis on 'falsy' – mida tähendab !text?",
-      "explanation": "!text on true, kui text on falsy: tühi string '', null, undefined, 0, false, NaN. Kuna input.value.trim() annab tühja stringi, on !text piisav tühja sisendi tuvastamiseks. See katab kõik tühja sisendi juhud."
+      "correctIndex": 2,
+      "hint": "Mis juhtuks, kui JSON-andmetes oleks <script>alert('xss')</script>?",
+      "explanation": "Kui kasutada innerHTML = kasutaja_sisend, võib ründaja sisestada <script> või onerror atribuute, mis käivituvad (XSS). textContent = kasutaja_sisend kuvab kõik literaalselt tekstina – HTML ei parse'ita ega käivitata."
     },
     {
       "id": "002_m_08",
       "difficulty": "medium",
-      "question": "Mis juhtub `loadTodos()` funktsiooniga, kui localStorage on tühi (esimene kord kasutamisel)?",
+      "question": "Mida tähendab HTTP staatuskood 404?",
       "options": [
-        "Funktsioon viskab erindi",
-        "Tagastatakse undefined",
-        "Tagastatakse null",
-        "Tagastatakse tühi massiiv [] tingimuslause kaudu"
+        "Päring õnnestus, kuid andmed on tühjad",
+        "Server on alla läinud",
+        "Serveril pole õigust vastata",
+        "Päritud ressurssi ei leitud serveris"
       ],
       "correctIndex": 3,
-      "hint": "Vaata loadTodos() koodi: return raw ? JSON.parse(raw) : []",
-      "explanation": "localStorage.getItem() tagastab null, kui võtit ei eksisteeri. Tingimusavaldis 'raw ? JSON.parse(raw) : []' tagastab tühja massiivi [], kui raw on null. See tagab, et rakendus töötab korrektselt ka esimesel käivitamisel."
+      "hint": "404 = 'Not Found' – mida see tähendab?",
+      "explanation": "HTTP 404 tähendab, et server ei leidnud päritud ressurssi (URL-i). fetch()-iga JSON-faili laadimisel tähendab see, et fail ei ole antud teel olemas. response.ok on false ja response.status on 404."
     },
     {
       "id": "002_m_09",
       "difficulty": "medium",
-      "question": "Miks on iga ülesande kustutamisel vaja indeksit teada?",
+      "question": "Kuidas käsitleda olukorda, kus JSON-fail on leitud, kuid andmed on tühi massiiv `[]`?",
       "options": [
-        "localStorage vajab indeksit kirje leidmiseks",
-        "Brauser nõuab indeksit DOM-elementide kustutamiseks",
-        "splice() meetod kasutab massiivi indeksit õige elemendi eemaldamiseks",
-        "Indeks on vajalik JSON.stringify() jaoks"
+        "Viska erind, kuna andmed puuduvad",
+        "Kuvada teade 'Andmeid ei leitud' tühja ala asemel",
+        "Kasutada JSON.parse() uuesti",
+        "Tühi massiiv on viga – JSON-fail tuleb parandada"
       ],
-      "correctIndex": 2,
-      "hint": "splice(index, 1) eemaldab elemendi konkreetselt positsioonilt.",
-      "explanation": "Array.splice(index, 1) eemaldab elemendi täpselt antud positsioonilt. forEach() tsüklis edastatakse index igale elemendile, et kustutusenupp teaks, milline ülesanne eemaldada."
+      "correctIndex": 1,
+      "hint": "Tühi massiiv pole viga – kuid kasutaja peaks seda teadma.",
+      "explanation": "Tühi massiiv [] on kehtiv JSON-vastus. Hea UX: if (data.length === 0) { container.textContent = 'Andmeid ei leitud.'; return; } – muidu jääb leht tühjaks ja kasutaja ei tea, kas andmed laaditi või mitte."
     },
     {
       "id": "002_m_10",
       "difficulty": "medium",
-      "question": "Miks kasutatakse `keydown` sündmust `keypress` asemel Enter-klahvi kuulamiseks?",
+      "question": "Miks peaks veakäsitluses kasutama `console.error(err)` lisaks kasutajale teate kuvamisele?",
       "options": [
-        "keypress on vananenud (deprecated) ja ei toeta kõiki klahve kõikides brauserites",
-        "keydown töötab kiiremini",
-        "keypress ei tunnista Enter-klahvi",
-        "Pole vahet, mõlemad töötavad identotselt"
+        "console.error() on kohustuslik, muidu fetch() ei tööta",
+        "console.error() aitab arendajal debugida, kasutaja ei näe tehnilist viga",
+        "console.error() saadab veateate serverisse",
+        "Ilma console.error()-ita kukub rakendus kokku"
       ],
-      "correctIndex": 0,
-      "hint": "Brauserstandard on arenenud – millised sündmused on soovitatud tänapäeval?",
-      "explanation": "keypress on märgitud aegunuks (deprecated) kaasaegsetes brauseristandardi dokumentides. keydown on eelistatud, kuna see käivitub kõigi klahvide korral (sh Enter, Delete, F-klahvid) ja on paremini toetatud."
+      "correctIndex": 1,
+      "hint": "Mis on kasutajale nähtav vs mis on arendajale nähtav?",
+      "explanation": "Kasutajale kuvatakse lihtsas keeles teade ('Andmete laadimine ebaõnnestus'). Arendajale on oluline tehniline detail (vea stack trace). console.error(err) logib kogu veainfo konsooli, ilma et see mõjutaks kasutajakogemust."
     },
     {
       "id": "002_h_01",
       "difficulty": "hard",
-      "question": "Milline on `localStorage` mahtulimit enamikes brauserites?",
+      "question": "Mis on CORS ja millal see `fetch()`-i takistab?",
       "options": [
-        "1 MB kasutaja kohta",
-        "5–10 MB veebilehe päritolu (origin) kohta",
-        "Piiramatu – ketas on ainus piir",
-        "256 KB kirje kohta"
+        "CORS on brauseri mälu puhastamise mehhanism",
+        "CORS on JSON-i valideerimise standard",
+        "CORS blokeerib fetch()-i teisele päritolule ilma serveri loata",
+        "CORS mõjutab ainult POST-päringuid"
       ],
-      "correctIndex": 1,
-      "hint": "localStorage on mõeldud väikeste andmekoguste jaoks, mitte suurte failide salvestamiseks.",
-      "explanation": "Enamikes brauserites on localStorage piiratud 5–10 MB-ga ühe veebilehe päritolu (origin) kohta. Suurema andmemahu jaoks on sobilikumad IndexedDB (gigabaidid) või serveripoolne lahendus."
+      "correctIndex": 2,
+      "hint": "CORS = Cross-Origin Resource Sharing – mis on 'origin' ja miks see oluline on?",
+      "explanation": "Brauser blokeerib fetch()-i teisele päritolule (erinevad domeenid, pordid või protokollid) turvakaalutlustel. Server peab saatma päise Access-Control-Allow-Origin: *, et lubada ristpäritolu päringuid. Kohalike failide puhul (file://) blokeerib CORS samuti."
     },
     {
       "id": "002_h_02",
       "difficulty": "hard",
-      "question": "Mis probleem tekib praeguse `renderTodos()` lähenemisega, kui nimekirjas on tuhandeid ülesandeid?",
+      "question": "Kuidas laadida mitu JSON-andmestikku korraga ja oodata kõiki?",
       "options": [
-        "Iga muudatus kustutab kogu DOM-i ja joonistab uuesti – see on aeglane ja põhjustab välkumist",
-        "localStorage ei suuda tuhandeid ülesandeid salvestada",
-        "JSON.stringify() ebaõnnestub suure massiiviga",
-        "Brauser keelab rohkem kui 100 li-elementi"
+        "Kasutada `await fetch()` mitu korda järjest",
+        "Kasutada Promise.all([fetch(url1), fetch(url2)]) paralleelseks laadimiseks",
+        "fetch() ei toeta mitut samaaegset päringut",
+        "Kasutada `async.parallel()` funktsiooni"
       ],
-      "correctIndex": 0,
-      "hint": "list.innerHTML = '' tühjendab kõik – mida see suure nimekirja puhul tähendab?",
-      "explanation": "Full-rerender: list.innerHTML = '' kustutab kogu DOM ja loob uuesti. See põhjustab reflow/repaint, mis suure nimekirja puhul on märgatavalt aeglane. Lahendused: virtual DOM (React-i stiil), diff-algoritm või ainult muutunud elemendi uuendamine."
+      "correctIndex": 1,
+      "hint": "Järjestikused await-id ootavad üksteist – kuidas teha neid samaaegselt?",
+      "explanation": "Järjestikused await fetch(url1); await fetch(url2); käivituvad üksteise järel (aeglasem). Promise.all([fetch(url1), fetch(url2)]) käivitab mõlemad paralleelselt ja ootab kuni mõlemad on valmis – palju kiirem. Kui üks ebaõnnestub, viskab Promise.all erindi."
     },
     {
       "id": "002_h_03",
       "difficulty": "hard",
-      "question": "Miks on hea praktika anda ülesannetele unikaalne ID (nt UUID), mitte kasutada massiivi indeksit?",
+      "question": "Mis probleem tekib, kui fetch()-i vastus saabub pärast elemendi eemaldamist DOM-ist?",
       "options": [
-        "Indeks muutub kustutamisel – UUID on stabiilne identifikaator, mis ei sõltu positsioonist",
-        "UUID-d mahuvad localStorage'i väiksemana",
-        "UUID on JavaScripti sisseehitatud standard",
-        "Indeksid on ainult 0 kuni 9"
+        "fetch() tühistatakse automaatselt",
+        "Brauser blokeerib vastuse",
+        "Kood üritab uuendada DOM-elementi, mida enam pole",
+        "Promise jääb igavesti pooleli"
       ],
-      "correctIndex": 0,
-      "hint": "Mis juhtub ülesandega indeksil 3, kui kustutame ülesande indeksil 1?",
-      "explanation": "Kui kustutame index=1, siis endine index=2 saab index=1, index=3 saab index=2 jne. Kui kasutame indekseid DOM-sündmustes, võib see põhjustada vale ülesande kustutamist. UUID (crypto.randomUUID()) on muutumatu ja unikaalne identifikaator."
+      "correctIndex": 2,
+      "hint": "Mõtle: kasutaja navigeerib lehelt ära enne, kui vastus saabub.",
+      "explanation": "Kui komponent eemaldatakse enne vastuse saabumist, proovib callback uuendada elementi, mida enam pole. AbortController lahendab selle: const controller = new AbortController(); fetch(url, { signal: controller.signal }); ning cleanup-faasis controller.abort()."
     },
     {
       "id": "002_h_04",
       "difficulty": "hard",
-      "question": "Mis on sündmuste delegatsioon (event delegation) ja millal oleks see kasulik selles rakenduses?",
+      "question": "Kuidas tühistada käimasolev `fetch()` päring?",
       "options": [
-        "Ühe sündmuse kuulaja lisamine vanemale elemendile, mis käsitleb laste sündmusi bubbling kaudu",
-        "Sündmuste saatmine teisele brauserile",
-        "Sündmuste salvestamine localStorage'i",
-        "Sündmuste kustutamine pärast käsitlemist"
+        "Kasutada fetch.cancel() meetodit",
+        "Määrata fetch()-ile timeout väärtuseks 0",
+        "Luua AbortController ja kutsuda controller.abort()",
+        "fetch()-i ei saa kord käivitades tühistada"
       ],
-      "correctIndex": 0,
-      "hint": "Iga ülesande jaoks eraldi addEventListener vs üks kuulaja kogu nimekirjale.",
-      "explanation": "Event delegation: üks sündmuse kuulaja ul-elemendil käsitleb kõigi li-laste sündmused event.target kaudu. See vähendab mälukasutust (pole N kuulajat N ülesande jaoks) ja töötab ka dünaamiliselt lisatud elementidega ilma uute kuulajate registreerimiseta."
+      "correctIndex": 2,
+      "hint": "AbortController on spetsiaalne objekt just selleks otstarbeks.",
+      "explanation": "const controller = new AbortController(); fetch(url, { signal: controller.signal }); controller.abort() tühistab päringu. Tühistamisel viskab fetch() AbortError erindi, mille saab try/catch-iga püüda. Kasutatakse timeout'ide ja navigatsiooni puhul."
     },
     {
       "id": "002_h_05",
       "difficulty": "hard",
-      "question": "Kuidas implementeerida undo-funktsioon (viimase kustutuse tühistamine)?",
+      "question": "Mis vahe on `Promise.all()` ja `Promise.allSettled()` vahel vigade käsitlemisel?",
       "options": [
-        "localStorage.undo() meetodi abil",
-        "Ctrl+Z töötab automaatselt localStorage'iga",
-        "Salvestades kustutatud ülesande session cookie'sse",
-        "Salvestades ajaloo (history) massiivi, mis hoiab eelmisi seisundeid, ja taastades viimase seisundi"
+        "Pole vahet, mõlemad käituvad identotselt",
+        "Promise.all() ebaõnnestub kohe; .allSettled() ootab kõiki",
+        "Promise.allSettled() on kiirem",
+        "Promise.all() töötab ainult fetch()-iga"
       ],
-      "correctIndex": 3,
-      "hint": "Undo vajab 'ajalugu' – kuidas mäletada, milline seisund oli enne?",
-      "explanation": "Undo-funktsioon vajab Command Pattern'i: iga muudatus salvestatakse ajaloomassiivi. Undo tähendab viimase seisundi taastamist. Lihtne lähenemine: let history = []; enne iga muudatust history.push(JSON.stringify(todos)), undo taastab history.pop()."
+      "correctIndex": 1,
+      "hint": "allSettled = kõik 'settled' (lahendunud) – olenemata õnnestumisest.",
+      "explanation": "Promise.all() viskab erindi kohe, kui üks Promise reject'ib – teiste tulemused lähevad kaduma. Promise.allSettled() ootab kõiki ja tagastab [{status:'fulfilled', value:...}, {status:'rejected', reason:...}]. Kasulik mitme sõltumatu API-päringu puhul."
     },
     {
       "id": "002_h_06",
       "difficulty": "hard",
-      "question": "Milline XSS-risk esineb selles rakenduses ja kuidas seda leevendada?",
+      "question": "Kuidas lisada `fetch()`-ile päised (headers), nt autentimise jaoks?",
       "options": [
-        "XSS pole võimalik, kuna andmed on localStorage'is",
-        "Kui kasutaja sisestab `<script>` ja see lisataks innerHTML kaudu, täidaks brauser koodi; textContent või createElement kasutamine hoiab ära",
-        "XSS on ainult serveri poolne risk",
-        "localStorage krüpteerib andmed automaatselt"
+        "Lisada päised URL-i lõppu parameetritena",
+        "Kasutada fetch.setHeader() meetodit enne päringut",
+        "Edastada päised fetch()-ile teise argumendina options-objektis",
+        "Päiseid ei saa fetch()-iga saata"
       ],
-      "correctIndex": 1,
-      "hint": "Vaata, kuidas span.textContent = todo.text erineb span.innerHTML = todo.text käitumisest.",
-      "explanation": "span.textContent = todo.text on turvaline: tekst kuvatakse literaalselt. Kui oleks span.innerHTML = todo.text ja kasutaja sisestab '<img src=x onerror=alert(1)>', täidab brauser koodi. textContent käsitleb kõike tekstina, mitte HTML-ina."
+      "correctIndex": 2,
+      "hint": "fetch() teine parameeter on options-objekt – mida see sisaldada võib?",
+      "explanation": "fetch(url, { method: 'GET', headers: { 'Authorization': 'Bearer token', 'Content-Type': 'application/json' } }) – teine argument on konfiguratsiooniobjekt. See võimaldab seada meetodi, päised, keha (body) ja muid parameetreid."
     },
     {
       "id": "002_h_07",
       "difficulty": "hard",
-      "question": "Kuidas muuta rakendus nii, et andmed sünkroniseeritaks mitme sama veebilehe vahelehe vahel (cross-tab sync)?",
+      "question": "Mis on 'race condition' fetch()-i kontekstis ja kuidas seda vältida?",
       "options": [
-        "localStorage sünkroniseeritakse automaatselt vahelehtede vahel",
-        "Kasutada BroadcastChannel API-t serveriga ühendumiseks",
-        "Ristvahelehe sünkroniseerimine pole ilma serverita võimalik",
-        "Kasutada window.addEventListener('storage', ...) sündmust, mis käivitub, kui localStorage muutub teises vaheluges"
+        "Olukord, kus fetch() on liiga kiire",
+        "Olukord, kus hilisema päringu vastus kirjutab üle varasema õige vastuse",
+        "Race condition tekib ainult POST-päringute puhul",
+        "fetch()-il pole race condition probleemi"
       ],
-      "correctIndex": 3,
-      "hint": "On spetsiaalne sündmus, mis käivitub localStorage muutumisel teises aknas.",
-      "explanation": "window.addEventListener('storage', event => { if (event.key === STORAGE_KEY) renderTodos(loadTodos()) }) käivitub, kui localStorage muutub teises vaheluges (mitte samas). See võimaldab reaalajas sünkroniseerimist ilma serverita."
+      "correctIndex": 1,
+      "hint": "Kasutaja tippib kiiresti otsingukasti – saadame päringu iga klahvivajutuse peale. Mis võib valesti minna?",
+      "explanation": "Kui kasutaja käivitab kiirelt mitu päringut (nt otsing), võib hilisem päring saabuda varem kui varasem. Lahendus: tühistada eelmine päring AbortController-iga enne uue käivitamist, või kasutada debounce'i sisendi peal."
     },
     {
       "id": "002_h_08",
       "difficulty": "hard",
-      "question": "Mis on 'Single Source of Truth' põhimõte ja kuidas see rakenduses väljendub?",
+      "question": "Kuidas implementeerida fetch()-ile automaatne uuesti-proovimise loogika (retry)?",
       "options": [
-        "Kood peab olema ühes failis",
-        "Andmed kopeeritakse kolme eri kohta varukoopiana",
-        "localStorage on ainus autoriteetne andmeallikas – UI alati renderdatakse sealt, mitte kohalikust muutujast",
-        "Üks arendaja vastutab andmemudeli eest"
+        "fetch() teeb seda automaatselt",
+        "Kasutada fetch.retry(3) parameetrit",
+        "Kutsuda fetch() rekursiivselt koos katseloenduri ja piirmääraga",
+        "Retry-loogika on võimalik ainult serveripoolselt"
       ],
       "correctIndex": 2,
-      "hint": "Vaata, et iga funktsioon teeb loadTodos() ja salvestab saveTodos() – miks mitte hoides todos muutujat?",
-      "explanation": "Single Source of Truth: localStorage on ainus autoriteetne andmeallikas. Iga muudatus salvestatakse kohe, iga kuvamine loeb otse sealt. See välistab olukorra, kus UI-olek ja salvestusolek on vastuolus. Kaasnev kulu: localStorage on aeglasem kui mälus muutuja."
+      "hint": "Rekursioon + loendur + piirmäär = retry.",
+      "explanation": "async function fetchWithRetry(url, retries = 3) { try { return await fetch(url); } catch (err) { if (retries <= 0) throw err; return fetchWithRetry(url, retries - 1); } } – iga ebaõnnestumise järel proovitakse uuesti kuni piirmäärini."
     },
     {
       "id": "002_h_09",
       "difficulty": "hard",
-      "question": "Kuidas käsitleda olukorda, kus `JSON.parse()` ebaõnnestub korrumpeerunud localStorage andmetega?",
+      "question": "Mis on Content Security Policy (CSP) ja kuidas see mõjutab fetch()-i?",
       "options": [
-        "Kasutada try-catch blokki JSON.parse() ümber ja taastada tühi massiiv vea korral",
-        "JSON.parse() ei viska kunagi erindeid",
-        "Kustutada localStorage enne iga kasutust",
-        "Kasutada JSON.parseStrict() meetodit"
+        "CSP on JSON-i krüpteerimise standard",
+        "CSP on HTTP-päis, mis piirab, millistele päritolule fetch() saata tohib",
+        "CSP mõjutab ainult CSS-faile",
+        "CSP on ainult serveri turvamehhanism, mis ei mõjuta brauserit"
       ],
-      "correctIndex": 0,
-      "hint": "Mis juhtub, kui localStorage sisaldab vigast JSON-i – viskab JSON.parse() erindi?",
-      "explanation": "JSON.parse() viskab SyntaxError, kui string pole kehtiv JSON. Korrektne lähenemine: try { return JSON.parse(raw) } catch { localStorage.removeItem(STORAGE_KEY); return [] }. See tagab, et korrumpeerunud andmed ei lõhu rakendust."
+      "correctIndex": 1,
+      "hint": "CSP = Content Security Policy – see on brauseri turvapoliitika.",
+      "explanation": "CSP päis (nt Content-Security-Policy: connect-src 'self') piirab, millistele URL-idele fetch() päringuid saata tohib. Kui fetch() üritab pöörduda keelatud päritolule, blokeerib brauser päringu – isegi kui CORS lubaks seda."
     },
     {
       "id": "002_h_10",
       "difficulty": "hard",
-      "question": "Kuidas muuta see rakendus offline-first PWA-ks (Progressive Web App)?",
+      "question": "Kuidas kasutada `fetch()` koos `ReadableStream`-iga suurte andmemahtude järkjärguliseks lugemiseks?",
       "options": [
-        "Lisada manifest.json fail, mis muudab selle automaatselt offline-ks",
-        "Registreerida Service Worker, mis vahemälustatab staatilisi faile, ning lisada web app manifest",
-        "Kasutada localStorage asemel serverit",
-        "PWA eeldab alati internetti"
+        "fetch() laeb alati kõik andmed korraga mällu",
+        "Kasutada response.stream() meetodit",
+        "Kasutada response.body.getReader() andmete tükkhaaval lugemiseks",
+        "Suuri andmeid ei saa fetch()-iga laadida"
       ],
-      "correctIndex": 1,
-      "hint": "PWA vajab kahte asja: manifest.json ja Service Worker.",
-      "explanation": "PWA-ks saamiseks: 1) web app manifest (manifest.json) ikoonide ja nime jaoks 2) Service Worker (sw.js) staatiliste failide vahemälustamiseks Cache API abil. localStorage toimib juba offline – ainult rakenduse failid vajavad vahemälustamist."
+      "correctIndex": 2,
+      "hint": "response.body on ReadableStream – kuidas seda tükkhaaval lugeda?",
+      "explanation": "const reader = response.body.getReader(); while(true) { const {done, value} = await reader.read(); if (done) break; process(value); } – see võimaldab suurte failide progressiivset lugemist ilma kogu andmestikku mällu laadimata. Kasulik video/audio streaming ja suurte CSV-failide puhul."
     }
   ]
 }

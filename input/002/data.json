@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Tallinn",
+    "description": "Eesti pealinn ja suurim linn, asub Soome lahe lõunakaldal."
+  },
+  {
+    "name": "Tartu",
+    "description": "Eesti tähtsaim ülikoolilinn, kodu Tartu Ülikoolile."
+  },
+  {
+    "name": "Pärnu",
+    "description": "Eesti suvepealinn, tuntud oma ranna ja spaade poolest."
+  },
+  {
+    "name": "Narva",
+    "description": "Idapiiril asuv linn, tuntud Hermanni kindluse poolest."
+  },
+  {
+    "name": "Viljandi",
+    "description": "Kaunis järveäärne linn, kuulus oma rahvusvahelist folkloorifestivali poolest."
+  }
+]
