@@ -1,0 +1,424 @@
+{
+  "questions": [
+    {
+      "id": "002_e_01",
+      "difficulty": "easy",
+      "question": "Mis on `localStorage` brauseris?",
+      "options": [
+        "Serveri andmebaas, mis salvestab kasutaja andmed",
+        "JavaScript massiiv, mis tühjendatakse igal lehe laadimisel",
+        "CSS muutujate salvestamise koht",
+        "Brauseri sisseehitatud võtme-väärtuse salvestussüsteem, mis püsib ka pärast lehe sulgemist"
+      ],
+      "correctIndex": 3,
+      "hint": "localStorage on klientpoolne salvestus – andmed on brauseris, mitte serveris.",
+      "explanation": "localStorage on brauseri sisseehitatud salvestusmehhanisms, mis säilitab andmeid võtme-väärtuse paaridena. Andmed püsivad ka pärast brauseri sulgemist, erinevalt sessionStorage'ist."
+    },
+    {
+      "id": "002_e_02",
+      "difficulty": "easy",
+      "question": "Millist meetodit kasutatakse andmete salvestamiseks `localStorage`'i?",
+      "options": [
+        "localStorage.save(key, value)",
+        "localStorage.store(key, value)",
+        "localStorage.setItem(key, value)",
+        "localStorage.put(key, value)"
+      ],
+      "correctIndex": 2,
+      "hint": "Meetodi nimi sisaldab sõna 'set' (seadista) ja 'Item' (kirje).",
+      "explanation": "localStorage.setItem(key, value) salvestab väärtuse antud võtme alla. Mõlemad parameetrid peavad olema stringid – objektide salvestamiseks kasutatakse JSON.stringify()."
+    },
+    {
+      "id": "002_e_03",
+      "difficulty": "easy",
+      "question": "Millist meetodit kasutatakse andmete lugemiseks `localStorage`'ist?",
+      "options": [
+        "localStorage.getItem(key)",
+        "localStorage.readItem(key)",
+        "localStorage.fetch(key)",
+        "localStorage.load(key)"
+      ],
+      "correctIndex": 0,
+      "hint": "Meetodi nimi sisaldab sõna 'get' (hangi) ja 'Item' (kirje).",
+      "explanation": "localStorage.getItem(key) tagastab salvestatud väärtuse stringina. Kui võtit ei eksisteeri, tagastab null. JSON.parse() on vaja, et string tagasi objektiks teisendada."
+    },
+    {
+      "id": "002_e_04",
+      "difficulty": "easy",
+      "question": "Mida teeb `JSON.stringify()` funktsioon?",
+      "options": [
+        "Loeb JSON faili kettalt",
+        "Valideerib JSON-i süntaksi",
+        "Teisendab JavaScripti objekti või massiivi JSON-stringiks",
+        "Parsib JSON-i HTML-iks"
+      ],
+      "correctIndex": 2,
+      "hint": "stringify = 'stringiks teisendamine' – mida see meetod teeb objektiga?",
+      "explanation": "JSON.stringify() teisendab JavaScripti objekti ([{text:'todo', done:false}]) JSON-formaadis tekstistringiks ('[{\"text\":\"todo\",\"done\":false}]'). See on vajalik, kuna localStorage salvestab ainult stringe."
+    },
+    {
+      "id": "002_e_05",
+      "difficulty": "easy",
+      "question": "Mida teeb `JSON.parse()` funktsioon?",
+      "options": [
+        "Teisendab JavaScripti objekti JSON-stringiks",
+        "Teisendab JSON-stringi tagasi JavaScripti objektiks või massiivist",
+        "Kustutab JSON-andmed localStorage'ist",
+        "Saadab JSON andmed serverile"
+      ],
+      "correctIndex": 1,
+      "hint": "parse = 'sõeluda, lahti mõtestada' – see on vastupidine stringify()-le.",
+      "explanation": "JSON.parse() teisendab JSON-tekstistringi tagasi JavaScripti andmestruktuuriks. Näiteks JSON.parse('[{\"text\":\"todo\"}]') annab [{text:'todo'}] massiivi, millega saame töötada."
+    },
+    {
+      "id": "002_e_06",
+      "difficulty": "easy",
+      "question": "Miks on selles rakenduses kasutuses `todos.push({ text, done: false })`?",
+      "options": [
+        "Push kustutab massiivi viimase elemendi",
+        "Push salvestab massiivi localStorage'i",
+        "Push teisendab massiivi stringiks",
+        "Push lisab uue ülesande objekti massiivi lõppu"
+      ],
+      "correctIndex": 3,
+      "hint": "push() on massiivi meetod – mida see tavaliselt teeb?",
+      "explanation": "Array.push() lisab ühe või mitu elementi massiivi lõppu. Siin lisatakse uus objekt {text: sisestatu, done: false} ülesannete massiivi, seejärel salvestatakse uuendatud massiiv localStorage'i."
+    },
+    {
+      "id": "002_e_07",
+      "difficulty": "easy",
+      "question": "Mis juhtub ülesannetega, kui kasutaja sulgeb brauseri ja avab selle uuesti?",
+      "options": [
+        "Kõik ülesanded on kadunud",
+        "Kõik ülesanded on alles, kuna need on salvestatud localStorage'i",
+        "Ainult märgitud ülesanded säilivad",
+        "Ülesanded salvestatakse automaatselt serverisse"
+      ],
+      "correctIndex": 1,
+      "hint": "localStorage ja sessionStorage erinevad selles osas.",
+      "explanation": "localStorage andmed püsivad brauseri sulgemisel ja uuesti avamisel. Rakenduse käivitumisel kutsutakse renderTodos(loadTodos()), mis laadib salvestatud andmed ja kuvab need kohe."
+    },
+    {
+      "id": "002_e_08",
+      "difficulty": "easy",
+      "question": "Miks peab tühja ülesande lisamine olema blokeeritud?",
+      "options": [
+        "JavaScript ei saa tühja stringi salvestada",
+        "localStorage ei toeta tühje kirjeid",
+        "Brauser ei luba tühje vorme saata",
+        "Tühi ülesanne on kasutajale kasutu ja võib tekitada segadust"
+      ],
+      "correctIndex": 3,
+      "hint": "Mõtle kasutajakogemuse perspektiivist – mis juhtuks, kui lubaksime tühje ülesandeid?",
+      "explanation": "Tühja ülesande lubamine tekitaks nimekirja sisutühjasid kirjeid, mis on kasutajale segadusttekitav. input.value.trim() eemaldab tühikud ja kontrollib, kas midagi sisulist on sisestatud."
+    },
+    {
+      "id": "002_e_09",
+      "difficulty": "easy",
+      "question": "Mida tähendab `.trim()` meetodi kasutamine sisendi peal?",
+      "options": [
+        "Lõikab teksti pooleks",
+        "Muudab teksti suureks täheks",
+        "Eemaldab teksti algusest ja lõpust tühikud",
+        "Kustutab kõik erimärgid"
+      ],
+      "correctIndex": 2,
+      "hint": "trim = 'kärpima' – mida see tekstis kärpida võiks?",
+      "explanation": "String.trim() eemaldab tühikud (ja tabulaatorid, reavahetused) teksti algusest ja lõpust. '  ülesanne  '.trim() annab 'ülesanne'. See takistab kasutajal lisada ülesannet, mis koosneb ainult tühikutest."
+    },
+    {
+      "id": "002_e_10",
+      "difficulty": "easy",
+      "question": "Mida teeb `todos.splice(index, 1)` kustutamise funktsioonis?",
+      "options": [
+        "Lisab massiivi antud indeksile uue elemendi",
+        "Lõhub massiivi kaheks osaks",
+        "Eemaldab massiivist 1 elemendi antud indeksilt",
+        "Teisendab elemendi stringiks"
+      ],
+      "correctIndex": 2,
+      "hint": "splice(algus, kustutatavate arv) – siin kustutatakse 1 element.",
+      "explanation": "splice(index, 1) eemaldab massiivist täpselt 1 elemendi antud indeksi positsioonilt. Pärast kustutamist salvestatakse uuendatud massiiv localStorage'i ja kuvatakse uuesti."
+    },
+    {
+      "id": "002_m_01",
+      "difficulty": "medium",
+      "question": "Miks kasutatakse `JSON.stringify()` enne `localStorage.setItem()`-i?",
+      "options": [
+        "Sest localStorage.setItem() nõuab Base64 kodeeringut",
+        "Sest localStorage salvestab ainult stringe – objekte ja massiive peab kõigepealt teisendama",
+        "Sest JSON.stringify() tihendab andmeid",
+        "Sest muidu tekib turvarisk"
+      ],
+      "correctIndex": 1,
+      "hint": "Mida saab localStorage salvestada – objekti või stringi?",
+      "explanation": "localStorage toetab ainult string-tüüpi väärtusi. Kui proovida salvestada massiivi otse, teisendatakse see automaatselt stringiks [object Object], mis on kasutu. JSON.stringify() teeb täpse tekstilise esituse."
+    },
+    {
+      "id": "002_m_02",
+      "difficulty": "medium",
+      "question": "Mis vahe on `localStorage` ja `sessionStorage` vahel?",
+      "options": [
+        "localStorage püsib brauseri sulgemise üle, sessionStorage kustutatakse vahelehe sulgemisel",
+        "Pole vahet, need on sünonüümid",
+        "localStorage on serveris, sessionStorage brauseris",
+        "sessionStorage mahub rohkem andmeid"
+      ],
+      "correctIndex": 0,
+      "hint": "session = seanss, ühe seansi jooksul.",
+      "explanation": "localStorage andmed püsivad kuni kasutaja need käsitsi kustutab. sessionStorage andmed kustutatakse automaatselt, kui kasutaja sulgeb vahelehe või brauseri. To-do rakenduses on localStorage õige valik püsivuse tagamiseks."
+    },
+    {
+      "id": "002_m_03",
+      "difficulty": "medium",
+      "question": "Mida teeb `renderTodos()` funktsioon pärast iga muudatust?",
+      "options": [
+        "Tühjendab kogu nimekirja ja joonistab selle localStorage'i andmete põhjal täielikult uuesti",
+        "Lisab ainult uue ülesande nimekirja ilma eelmisi puutumata",
+        "Salvestab andmed serverisse",
+        "Valideerib sisestatud andmed"
+      ],
+      "correctIndex": 0,
+      "hint": "Vaata renderTodos() algust – mida tehakse list.innerHTML-iga?",
+      "explanation": "list.innerHTML = '' tühjendab kogu nimekirja. Seejärel luuakse forEach-tsükliga iga ülesande jaoks uus li-element. See full-rerender lähenemine on lihtne, kuid suure nimekirja puhul ebaefektiivne."
+    },
+    {
+      "id": "002_m_04",
+      "difficulty": "medium",
+      "question": "Miks laadib rakendus localStorage andmed lehe avamisel (renderTodos(loadTodos()))?",
+      "options": [
+        "Sest JavaScript nõuab seda",
+        "Et kasutaja näeks eelnevaid ülesandeid kohe, kui leht avaneb – ilma selleta oleks nimekiri alati tühi",
+        "Sest localStorage kustutab ennast ilma lugemiseta",
+        "Sest see kiidab koodi alla serverist"
+      ],
+      "correctIndex": 1,
+      "hint": "Mõtle, mis juhtuks, kui seda rida poleks – mis kasutaja näeks lehe avamisel?",
+      "explanation": "Ilma alglaadimisel renderTodos(loadTodos())-ta oleks nimekiri iga kord tühi, isegi kui localStorage sisaldab andmeid. See on rakenduse initsialiseerimise faas, mis seob salvestatud oleku ja UI ühendab."
+    },
+    {
+      "id": "002_m_05",
+      "difficulty": "medium",
+      "question": "Kuidas toimib ülesande tehtuks märkimine (toggle) selles rakenduses?",
+      "options": [
+        "Ülesanne kustutatakse ja lisatakse uuesti 'tehtud' kategooriasse",
+        "Loetakse localStorage'ist, pööratakse done-välja väärtus ümber, salvestatakse ja renderdatakse uuesti",
+        "Muudetakse ainult CSS klassi, ilma andmeid muutmata",
+        "Saadetakse serverile päring"
+      ],
+      "correctIndex": 1,
+      "hint": "Vaata toggleTodo() funktsiooni – mitu sammu see teeb?",
+      "explanation": "toggleTodo(): 1) laeb localStorage'ist kõik todos 2) muudab todos[index].done = !todos[index].done (pöörab boolean ümber) 3) salvestab muudetud massiivi 4) renderdab uuesti. See on korrektne single source of truth lähenemine."
+    },
+    {
+      "id": "002_m_06",
+      "difficulty": "medium",
+      "question": "Miks kasutab rakendus `document.createElement()` ülesannete kuvamiseks, mitte innerHTML-i?",
+      "options": [
+        "createElement on kiirem kui innerHTML",
+        "innerHTML ei tööta li-elementidega",
+        "createElement'iga loodud elementidele saab otse addEventListener-iga sündmusi lisada enne DOM-i lisamist",
+        "Sest CSS ei toeta innerHTML-i"
+      ],
+      "correctIndex": 2,
+      "hint": "Milleks on vaja töötavaid sündmuste kuulajaid igale ülesande elemendile?",
+      "explanation": "createElement() loob elemendid, millele saab kohe addEventListener lisada (click toggle, click delete). Kuigi innerHTML oleks lühem, vajaks see sündmuste delegatsiooni (event delegation) ja on XSS-ile vastuvõtlikum, kui sisend ei ole puhastatud."
+    },
+    {
+      "id": "002_m_07",
+      "difficulty": "medium",
+      "question": "Mida kontrollib `if (!text)` tühja sisendi blokeerimiseks?",
+      "options": [
+        "Kas tekst on täpselt null",
+        "Kas tekst on undefined",
+        "Kas tekst sisaldab tühikuid",
+        "Kas tekst on falsy – tühi string, null, undefined, 0 jne"
+      ],
+      "correctIndex": 3,
+      "hint": "JavaScriptis on mitu väärtust, mis on 'falsy' – mida tähendab !text?",
+      "explanation": "!text on true, kui text on falsy: tühi string '', null, undefined, 0, false, NaN. Kuna input.value.trim() annab tühja stringi, on !text piisav tühja sisendi tuvastamiseks. See katab kõik tühja sisendi juhud."
+    },
+    {
+      "id": "002_m_08",
+      "difficulty": "medium",
+      "question": "Mis juhtub `loadTodos()` funktsiooniga, kui localStorage on tühi (esimene kord kasutamisel)?",
+      "options": [
+        "Funktsioon viskab erindi",
+        "Tagastatakse undefined",
+        "Tagastatakse null",
+        "Tagastatakse tühi massiiv [] tingimuslause kaudu"
+      ],
+      "correctIndex": 3,
+      "hint": "Vaata loadTodos() koodi: return raw ? JSON.parse(raw) : []",
+      "explanation": "localStorage.getItem() tagastab null, kui võtit ei eksisteeri. Tingimusavaldis 'raw ? JSON.parse(raw) : []' tagastab tühja massiivi [], kui raw on null. See tagab, et rakendus töötab korrektselt ka esimesel käivitamisel."
+    },
+    {
+      "id": "002_m_09",
+      "difficulty": "medium",
+      "question": "Miks on iga ülesande kustutamisel vaja indeksit teada?",
+      "options": [
+        "localStorage vajab indeksit kirje leidmiseks",
+        "Brauser nõuab indeksit DOM-elementide kustutamiseks",
+        "splice() meetod kasutab massiivi indeksit õige elemendi eemaldamiseks",
+        "Indeks on vajalik JSON.stringify() jaoks"
+      ],
+      "correctIndex": 2,
+      "hint": "splice(index, 1) eemaldab elemendi konkreetselt positsioonilt.",
+      "explanation": "Array.splice(index, 1) eemaldab elemendi täpselt antud positsioonilt. forEach() tsüklis edastatakse index igale elemendile, et kustutusenupp teaks, milline ülesanne eemaldada."
+    },
+    {
+      "id": "002_m_10",
+      "difficulty": "medium",
+      "question": "Miks kasutatakse `keydown` sündmust `keypress` asemel Enter-klahvi kuulamiseks?",
+      "options": [
+        "keypress on vananenud (deprecated) ja ei toeta kõiki klahve kõikides brauserites",
+        "keydown töötab kiiremini",
+        "keypress ei tunnista Enter-klahvi",
+        "Pole vahet, mõlemad töötavad identotselt"
+      ],
+      "correctIndex": 0,
+      "hint": "Brauserstandard on arenenud – millised sündmused on soovitatud tänapäeval?",
+      "explanation": "keypress on märgitud aegunuks (deprecated) kaasaegsetes brauseristandardi dokumentides. keydown on eelistatud, kuna see käivitub kõigi klahvide korral (sh Enter, Delete, F-klahvid) ja on paremini toetatud."
+    },
+    {
+      "id": "002_h_01",
+      "difficulty": "hard",
+      "question": "Milline on `localStorage` mahtulimit enamikes brauserites?",
+      "options": [
+        "1 MB kasutaja kohta",
+        "5–10 MB veebilehe päritolu (origin) kohta",
+        "Piiramatu – ketas on ainus piir",
+        "256 KB kirje kohta"
+      ],
+      "correctIndex": 1,
+      "hint": "localStorage on mõeldud väikeste andmekoguste jaoks, mitte suurte failide salvestamiseks.",
+      "explanation": "Enamikes brauserites on localStorage piiratud 5–10 MB-ga ühe veebilehe päritolu (origin) kohta. Suurema andmemahu jaoks on sobilikumad IndexedDB (gigabaidid) või serveripoolne lahendus."
+    },
+    {
+      "id": "002_h_02",
+      "difficulty": "hard",
+      "question": "Mis probleem tekib praeguse `renderTodos()` lähenemisega, kui nimekirjas on tuhandeid ülesandeid?",
+      "options": [
+        "Iga muudatus kustutab kogu DOM-i ja joonistab uuesti – see on aeglane ja põhjustab välkumist",
+        "localStorage ei suuda tuhandeid ülesandeid salvestada",
+        "JSON.stringify() ebaõnnestub suure massiiviga",
+        "Brauser keelab rohkem kui 100 li-elementi"
+      ],
+      "correctIndex": 0,
+      "hint": "list.innerHTML = '' tühjendab kõik – mida see suure nimekirja puhul tähendab?",
+      "explanation": "Full-rerender: list.innerHTML = '' kustutab kogu DOM ja loob uuesti. See põhjustab reflow/repaint, mis suure nimekirja puhul on märgatavalt aeglane. Lahendused: virtual DOM (React-i stiil), diff-algoritm või ainult muutunud elemendi uuendamine."
+    },
+    {
+      "id": "002_h_03",
+      "difficulty": "hard",
+      "question": "Miks on hea praktika anda ülesannetele unikaalne ID (nt UUID), mitte kasutada massiivi indeksit?",
+      "options": [
+        "Indeks muutub kustutamisel – UUID on stabiilne identifikaator, mis ei sõltu positsioonist",
+        "UUID-d mahuvad localStorage'i väiksemana",
+        "UUID on JavaScripti sisseehitatud standard",
+        "Indeksid on ainult 0 kuni 9"
+      ],
+      "correctIndex": 0,
+      "hint": "Mis juhtub ülesandega indeksil 3, kui kustutame ülesande indeksil 1?",
+      "explanation": "Kui kustutame index=1, siis endine index=2 saab index=1, index=3 saab index=2 jne. Kui kasutame indekseid DOM-sündmustes, võib see põhjustada vale ülesande kustutamist. UUID (crypto.randomUUID()) on muutumatu ja unikaalne identifikaator."
+    },
+    {
+      "id": "002_h_04",
+      "difficulty": "hard",
+      "question": "Mis on sündmuste delegatsioon (event delegation) ja millal oleks see kasulik selles rakenduses?",
+      "options": [
+        "Ühe sündmuse kuulaja lisamine vanemale elemendile, mis käsitleb laste sündmusi bubbling kaudu",
+        "Sündmuste saatmine teisele brauserile",
+        "Sündmuste salvestamine localStorage'i",
+        "Sündmuste kustutamine pärast käsitlemist"
+      ],
+      "correctIndex": 0,
+      "hint": "Iga ülesande jaoks eraldi addEventListener vs üks kuulaja kogu nimekirjale.",
+      "explanation": "Event delegation: üks sündmuse kuulaja ul-elemendil käsitleb kõigi li-laste sündmused event.target kaudu. See vähendab mälukasutust (pole N kuulajat N ülesande jaoks) ja töötab ka dünaamiliselt lisatud elementidega ilma uute kuulajate registreerimiseta."
+    },
+    {
+      "id": "002_h_05",
+      "difficulty": "hard",
+      "question": "Kuidas implementeerida undo-funktsioon (viimase kustutuse tühistamine)?",
+      "options": [
+        "localStorage.undo() meetodi abil",
+        "Ctrl+Z töötab automaatselt localStorage'iga",
+        "Salvestades kustutatud ülesande session cookie'sse",
+        "Salvestades ajaloo (history) massiivi, mis hoiab eelmisi seisundeid, ja taastades viimase seisundi"
+      ],
+      "correctIndex": 3,
+      "hint": "Undo vajab 'ajalugu' – kuidas mäletada, milline seisund oli enne?",
+      "explanation": "Undo-funktsioon vajab Command Pattern'i: iga muudatus salvestatakse ajaloomassiivi. Undo tähendab viimase seisundi taastamist. Lihtne lähenemine: let history = []; enne iga muudatust history.push(JSON.stringify(todos)), undo taastab history.pop()."
+    },
+    {
+      "id": "002_h_06",
+      "difficulty": "hard",
+      "question": "Milline XSS-risk esineb selles rakenduses ja kuidas seda leevendada?",
+      "options": [
+        "XSS pole võimalik, kuna andmed on localStorage'is",
+        "Kui kasutaja sisestab `<script>` ja see lisataks innerHTML kaudu, täidaks brauser koodi; textContent või createElement kasutamine hoiab ära",
+        "XSS on ainult serveri poolne risk",
+        "localStorage krüpteerib andmed automaatselt"
+      ],
+      "correctIndex": 1,
+      "hint": "Vaata, kuidas span.textContent = todo.text erineb span.innerHTML = todo.text käitumisest.",
+      "explanation": "span.textContent = todo.text on turvaline: tekst kuvatakse literaalselt. Kui oleks span.innerHTML = todo.text ja kasutaja sisestab '<img src=x onerror=alert(1)>', täidab brauser koodi. textContent käsitleb kõike tekstina, mitte HTML-ina."
+    },
+    {
+      "id": "002_h_07",
+      "difficulty": "hard",
+      "question": "Kuidas muuta rakendus nii, et andmed sünkroniseeritaks mitme sama veebilehe vahelehe vahel (cross-tab sync)?",
+      "options": [
+        "localStorage sünkroniseeritakse automaatselt vahelehtede vahel",
+        "Kasutada BroadcastChannel API-t serveriga ühendumiseks",
+        "Ristvahelehe sünkroniseerimine pole ilma serverita võimalik",
+        "Kasutada window.addEventListener('storage', ...) sündmust, mis käivitub, kui localStorage muutub teises vaheluges"
+      ],
+      "correctIndex": 3,
+      "hint": "On spetsiaalne sündmus, mis käivitub localStorage muutumisel teises aknas.",
+      "explanation": "window.addEventListener('storage', event => { if (event.key === STORAGE_KEY) renderTodos(loadTodos()) }) käivitub, kui localStorage muutub teises vaheluges (mitte samas). See võimaldab reaalajas sünkroniseerimist ilma serverita."
+    },
+    {
+      "id": "002_h_08",
+      "difficulty": "hard",
+      "question": "Mis on 'Single Source of Truth' põhimõte ja kuidas see rakenduses väljendub?",
+      "options": [
+        "Kood peab olema ühes failis",
+        "Andmed kopeeritakse kolme eri kohta varukoopiana",
+        "localStorage on ainus autoriteetne andmeallikas – UI alati renderdatakse sealt, mitte kohalikust muutujast",
+        "Üks arendaja vastutab andmemudeli eest"
+      ],
+      "correctIndex": 2,
+      "hint": "Vaata, et iga funktsioon teeb loadTodos() ja salvestab saveTodos() – miks mitte hoides todos muutujat?",
+      "explanation": "Single Source of Truth: localStorage on ainus autoriteetne andmeallikas. Iga muudatus salvestatakse kohe, iga kuvamine loeb otse sealt. See välistab olukorra, kus UI-olek ja salvestusolek on vastuolus. Kaasnev kulu: localStorage on aeglasem kui mälus muutuja."
+    },
+    {
+      "id": "002_h_09",
+      "difficulty": "hard",
+      "question": "Kuidas käsitleda olukorda, kus `JSON.parse()` ebaõnnestub korrumpeerunud localStorage andmetega?",
+      "options": [
+        "Kasutada try-catch blokki JSON.parse() ümber ja taastada tühi massiiv vea korral",
+        "JSON.parse() ei viska kunagi erindeid",
+        "Kustutada localStorage enne iga kasutust",
+        "Kasutada JSON.parseStrict() meetodit"
+      ],
+      "correctIndex": 0,
+      "hint": "Mis juhtub, kui localStorage sisaldab vigast JSON-i – viskab JSON.parse() erindi?",
+      "explanation": "JSON.parse() viskab SyntaxError, kui string pole kehtiv JSON. Korrektne lähenemine: try { return JSON.parse(raw) } catch { localStorage.removeItem(STORAGE_KEY); return [] }. See tagab, et korrumpeerunud andmed ei lõhu rakendust."
+    },
+    {
+      "id": "002_h_10",
+      "difficulty": "hard",
+      "question": "Kuidas muuta see rakendus offline-first PWA-ks (Progressive Web App)?",
+      "options": [
+        "Lisada manifest.json fail, mis muudab selle automaatselt offline-ks",
+        "Registreerida Service Worker, mis vahemälustatab staatilisi faile, ning lisada web app manifest",
+        "Kasutada localStorage asemel serverit",
+        "PWA eeldab alati internetti"
+      ],
+      "correctIndex": 1,
+      "hint": "PWA vajab kahte asja: manifest.json ja Service Worker.",
+      "explanation": "PWA-ks saamiseks: 1) web app manifest (manifest.json) ikoonide ja nime jaoks 2) Service Worker (sw.js) staatiliste failide vahemälustamiseks Cache API abil. localStorage toimib juba offline – ainult rakenduse failid vajavad vahemälustamist."
+    }
+  ]
+}

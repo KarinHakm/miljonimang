@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miljonimäng – Ülesande Validaator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+
+  <!-- ===== HOME: Assignment list ===== -->
+  <div id="screen-home" class="screen active">
+    <header class="site-header">
+      <div class="logo">🎯 Miljonimäng</div>
+      <p class="tagline">Kontrolli, kas sa saad oma lahendusest päriselt aru</p>
+    </header>
+    <main class="home-main">
+      <h2 class="section-title">Vali ülesanne</h2>
+      <div id="assignment-grid" class="assignment-grid">
+        <div class="loading-spinner">Laen ülesandeid…</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== DETAIL: Assignment info + start ===== -->
+  <div id="screen-detail" class="screen">
+    <div class="detail-header">
+      <button class="btn-back" onclick="App.goHome()">← Tagasi</button>
+      <div class="detail-meta">
+        <span id="detail-id" class="detail-id-badge"></span>
+        <span id="detail-tags" class="detail-tags"></span>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-left">
+        <div id="assignment-content" class="markdown-body"></div>
+        <div class="solution-files-section">
+          <h3>Lahendusfailid</h3>
+          <ul id="solution-files-list" class="solution-files-list"></ul>
+        </div>
+      </div>
+      <div class="detail-right">
+        <div class="game-info-card">
+          <h3>Mängu info</h3>
+          <ul class="game-rules-list">
+            <li>🎯 15 küsimust, 4 vastusevarianti</li>
+            <li>📈 Küsimused lähevad keerulisemaks</li>
+            <li>🛡️ 3 turvataset: 1000, 32 000, 1 000 000</li>
+            <li>❌ Vale vastus = mäng lõpeb</li>
+            <li>🔀 Küsimused on iga kord osaliselt uued</li>
+          </ul>
+          <div class="lifeline-preview">
+            <h4>Õlekõrred</h4>
+            <div class="lifeline-item">🎲 <strong>50:50</strong> – eemaldab 2 valet vastust</div>
+            <div class="lifeline-item">💡 <strong>Vihje</strong> – AI annab suunava vihje</div>
+            <div class="lifeline-item">👥 <strong>Publik</strong> – simuleeri publikuhääletust</div>
+          </div>
+          <button class="btn-start" onclick="App.startGame()">🚀 Alusta mängu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GAME: Main game screen ===== -->
+  <div id="screen-game" class="screen">
+    <div class="game-layout">
+
+      <!-- Left: Question area -->
+      <div class="game-main">
+        <div class="game-topbar">
+          <button class="btn-quit" onclick="App.quitGame()">✖ Lahku mängust</button>
+          <div class="lifelines-bar">
+            <button id="ll-fifty" class="lifeline-btn" onclick="App.useLifeline('fifty')" title="50:50">
+              <span class="ll-icon">🎲</span><span class="ll-label">50:50</span>
+            </button>
+            <button id="ll-hint" class="lifeline-btn" onclick="App.useLifeline('hint')" title="Küsi vihjet">
+              <span class="ll-icon">💡</span><span class="ll-label">Vihje</span>
+            </button>
+            <button id="ll-audience" class="lifeline-btn" onclick="App.useLifeline('audience')" title="Küsi publikult">
+              <span class="ll-icon">👥</span><span class="ll-label">Publik</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="question-area">
+          <div class="question-number-bar">
+            <span id="q-number">Küsimus 1 / 15</span>
+            <span id="q-difficulty" class="difficulty-badge"></span>
+          </div>
+          <div id="question-text" class="question-text"></div>
+
+          <div id="options-grid" class="options-grid">
+            <button class="option-btn" data-index="0" onclick="App.answer(0)"><span class="opt-letter">A</span><span class="opt-text"></span></button>
+            <button class="option-btn" data-index="1" onclick="App.answer(1)"><span class="opt-letter">B</span><span class="opt-text"></span></button>
+            <button class="option-btn" data-index="2" onclick="App.answer(2)"><span class="opt-letter">C</span><span class="opt-text"></span></button>
+            <button class="option-btn" data-index="3" onclick="App.answer(3)"><span class="opt-letter">D</span><span class="opt-text"></span></button>
+          </div>
+
+          <div id="explanation-box" class="explanation-box hidden">
+            <div id="explanation-verdict" class="explanation-verdict"></div>
+            <div id="explanation-text" class="explanation-text"></div>
+            <button id="btn-next" class="btn-next" onclick="App.nextQuestion()">Järgmine küsimus →</button>
+          </div>
+        </div>
+
+        <!-- Lifeline popups -->
+        <div id="hint-popup" class="popup hidden">
+          <div class="popup-inner">
+            <div class="popup-title">💡 Vihje</div>
+            <div id="hint-text" class="popup-body"></div>
+            <button class="popup-close" onclick="App.closePopup('hint-popup')">Sulge</button>
+          </div>
+        </div>
+
+        <div id="audience-popup" class="popup hidden">
+          <div class="popup-inner">
+            <div class="popup-title">👥 Publikuhääletus</div>
+            <div id="audience-bars" class="audience-bars"></div>
+            <button class="popup-close" onclick="App.closePopup('audience-popup')">Sulge</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Point ladder -->
+      <div class="point-ladder">
+        <div class="ladder-title">Punktid</div>
+        <ol id="ladder-list" class="ladder-list"></ol>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== RESULT: End screen ===== -->
+  <div id="screen-result" class="screen">
+    <div class="result-container">
+      <div id="result-icon" class="result-icon"></div>
+      <h2 id="result-title" class="result-title"></h2>
+      <p id="result-subtitle" class="result-subtitle"></p>
+      <div class="result-score-box">
+        <div class="result-score-label">Sinu tulemus</div>
+        <div id="result-score" class="result-score-value"></div>
+        <div id="result-level-info" class="result-level-info"></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn-result-primary" onclick="App.startGame()">🔄 Mängi uuesti</button>
+        <button class="btn-result-secondary" onclick="App.goHome()">← Vali teine ülesanne</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "001",
+    "title": "JavaScripti kalkulaator",
+    "description": "HTML, CSS ja JS kalkulaator nelja põhitehte jaoks koos nulliga jagamise käsitlusega.",
+    "assignmentFile": "input/001/assignment.md",
+    "solutionFiles": [
+      { "name": "index.html", "path": "input/001/index.html" },
+      { "name": "style.css", "path": "input/001/style.css" },
+      { "name": "script.js", "path": "input/001/script.js" }
+    ],
+    "questionsFile": "input/001/questions.json",
+    "tags": ["JavaScript", "HTML", "CSS", "DOM"]
+  },
+  {
+    "id": "002",
+    "title": "To-do nimekiri localStorage'iga",
+    "description": "Ülesanete haldamise rakendus, mis salvestab andmed brauseri localStorage'i.",
+    "assignmentFile": "input/002/assignment.md",
+    "solutionFiles": [
+      { "name": "app.js", "path": "input/002/app.js" }
+    ],
+    "questionsFile": "input/002/questions.json",
+    "tags": ["JavaScript", "localStorage", "JSON", "DOM"]
+  }
+]

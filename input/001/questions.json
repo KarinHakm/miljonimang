@@ -1,0 +1,424 @@
+{
+  "questions": [
+    {
+      "id": "001_e_01",
+      "difficulty": "easy",
+      "question": "Mis on selle ülesande peamine eesmärk?",
+      "options": [
+        "Luua nelja põhitehte kalkulaator",
+        "Luua veebipõhine mäng",
+        "Luua andmebaasi haldussüsteem",
+        "Luua pildide galerii"
+      ],
+      "correctIndex": 0,
+      "hint": "Loe ülesande kirjeldust – esimene lause ütleb seda väga otseselt.",
+      "explanation": "Ülesande eesmärk on luua veebipõhine kalkulaator, mis toetab liitmist, lahutamist, korrutamist ja jagamist."
+    },
+    {
+      "id": "001_e_02",
+      "difficulty": "easy",
+      "question": "Millisesse faili on kirjutatud selle rakenduse JavaScripti loogika?",
+      "options": [
+        "script.js",
+        "index.html",
+        "data.json",
+        "style.css"
+      ],
+      "correctIndex": 0,
+      "hint": "JavaScript-loogika kirjutatakse tavaliselt `.js` laiendiga faili.",
+      "explanation": "script.js sisaldab kogu JavaScripti loogika – sündmuste kuulajad, arvutamise funktsiooni ja DOM-i uuendamise."
+    },
+    {
+      "id": "001_e_03",
+      "difficulty": "easy",
+      "question": "Mitu põhitehet peab see kalkulaator toetama?",
+      "options": [
+        "2 (liitmine ja lahutamine)",
+        "4 (liitmine, lahutamine, korrutamine, jagamine)",
+        "3 (liitmine, lahutamine, korrutamine)",
+        "6 (sh astendamine ja juurimine)"
+      ],
+      "correctIndex": 1,
+      "hint": "Vaata ülesande nõuete loendit – kõik tehted on seal kirjas.",
+      "explanation": "Ülesanne nõuab täpselt nelja tehte toetamist: liitmine (+), lahutamine (−), korrutamine (×) ja jagamine (÷)."
+    },
+    {
+      "id": "001_e_04",
+      "difficulty": "easy",
+      "question": "Mida teeb `event.preventDefault()` vormi submit-sündmuse juures?",
+      "options": [
+        "Kustutab vormi andmed",
+        "Muudab vormi stiili",
+        "Saadab andmed serverile",
+        "Takistab lehe vaikimisi uuendamist pärast vormi saatmist"
+      ],
+      "correctIndex": 3,
+      "hint": "Ilma selle käsuta uueneb leht peale nupu vajutamist – mõtle, mida see takistab.",
+      "explanation": "event.preventDefault() takistab vormi vaikimisi käitumist, milleks on lehe uuendamine (reload). See võimaldab meil JavaScriptiga tulemust ise kuvada."
+    },
+    {
+      "id": "001_e_05",
+      "difficulty": "easy",
+      "question": "Mis tüüpi väärtuse tagastab `input` elemendi `.value` omadus?",
+      "options": [
+        "number",
+        "string",
+        "boolean",
+        "object"
+      ],
+      "correctIndex": 1,
+      "hint": "HTML-elemendid ei oska automaatselt sisestatud väärtuse tüüpi teisendada.",
+      "explanation": "Input-elemendi .value on alati string, isegi kui kasutaja sisestab numbri. Seetõttu on vaja parseFloat() või parseInt() kasutada enne matemaatilist tehet."
+    },
+    {
+      "id": "001_e_06",
+      "difficulty": "easy",
+      "question": "Mida teeb `document.getElementById('num1')` funktsioon?",
+      "options": [
+        "Loob uue HTML-elemendi id-ga 'num1'",
+        "Kustutab elemendi id-ga 'num1'",
+        "Muudab elemendi 'num1' värvi",
+        "Tagastab viite HTML-elemendile, mille id on 'num1'"
+      ],
+      "correctIndex": 3,
+      "hint": "Funktsioon 'get' tähendab 'saada' – see otsib midagi, mitte ei loo.",
+      "explanation": "getElementById() otsib dokumendist elemendi tema unikaalse id atribuudi järgi ja tagastab viite sellele elemendile, mille kaudu saame lugeda väärtusi ja muuta stiili."
+    },
+    {
+      "id": "001_e_07",
+      "difficulty": "easy",
+      "question": "Milleks kasutatakse `<select>` elementi selles rakenduses?",
+      "options": [
+        "Tulemuse kuvamiseks",
+        "Numbrisisendi vastuvõtmiseks",
+        "Lehekülje pealkirja kuvamiseks",
+        "Kasutaja valitud matemaatilise tehte valimiseks"
+      ],
+      "correctIndex": 3,
+      "hint": "Vaata index.html-i ja otsi `<select>` elementi – mida see võimaldab kasutajal teha?",
+      "explanation": "select-element kuvab rippmenüü (+, −, ×, ÷), millest kasutaja saab valida soovitud matemaatilise tehte."
+    },
+    {
+      "id": "001_e_08",
+      "difficulty": "easy",
+      "question": "Mis HTML-element on kasutajaliideses mõistlik kasutada arvutusandmete kogumiseks?",
+      "options": [
+        "<div>",
+        "<span>",
+        "<form>",
+        "<header>"
+      ],
+      "correctIndex": 2,
+      "hint": "On spetsiaalne HTML-element, mis on loodud just kasutajalt andmete kogumiseks.",
+      "explanation": "form-element on HTML-i semantiline standard kasutaja sisendite kogumiseks. See toetab sisseehitatud sündmusi (submit), valideerimist ja ligipääsetavust."
+    },
+    {
+      "id": "001_e_09",
+      "difficulty": "easy",
+      "question": "Mida tähendab CSS-i klass `hidden`, mida lahenduses kasutatakse?",
+      "options": [
+        "Element on nähtav, kuid läbipaistev",
+        "Element on peidetud (display: none)",
+        "Element on animeeritud",
+        "Element on suure z-indexiga"
+      ],
+      "correctIndex": 1,
+      "hint": "Vaata style.css-i – seal on `.hidden` klassi definitsioon.",
+      "explanation": "Klass .hidden kasutab `display: none`, mis eemaldab elemendi täielikult voo küljest. JavaScript lisab ja eemaldab selle klassi, et kuvada tulemus või veateade."
+    },
+    {
+      "id": "001_e_10",
+      "difficulty": "easy",
+      "question": "Millist sündmust kuulatakse vormil, et tuvastada 'Arvuta' nupu vajutust?",
+      "options": [
+        "click",
+        "submit",
+        "keydown",
+        "change"
+      ],
+      "correctIndex": 1,
+      "hint": "Vormi nupule vajutamine kutsub esile spetsiifilise sündmuse – see ei ole 'click'.",
+      "explanation": "Vormi puhul kuulatakse submit-sündmust, mitte click-sündmust. Submit käivitub nii nupu vajutamisel kui ka Enter-klahvil vormi sees, mis teeb kasutajaliidese intuitiivsemaks."
+    },
+    {
+      "id": "001_m_01",
+      "difficulty": "medium",
+      "question": "Miks on vaja kasutaja sisend enne arvutamist `parseFloat()`-iga teisendada?",
+      "options": [
+        "Sest HTML-vormid ei toeta numbreid",
+        "Sest JavaScript ei saa stringidega midagi teha",
+        "Sest input.value on string ja '2'+'3' annab '23', mitte 5",
+        "Sest CSS nõuab seda enne kuvamist"
+      ],
+      "correctIndex": 2,
+      "hint": "Proovi brauseri konsoolis: '2' + '3' – mis tulemus tuleb?",
+      "explanation": "HTML input elemendi .value on alati string. Stringide liitmisel toimub konkatenatsioon: '2'+'3'='23'. parseFloat() teisendab stringi ujukomaarvuks, et matemaatika töötaks korrektselt."
+    },
+    {
+      "id": "001_m_02",
+      "difficulty": "medium",
+      "question": "Mida peaks tegema, kui kasutaja üritab jagada nulliga?",
+      "options": [
+        "Kuvada tulemusena 'Infinity'",
+        "Lihtsalt ignoreerida ja mitte midagi kuvada",
+        "Kuvada veateade ja mitte kuvada arvutustulemust",
+        "Sulgeda brauseriaken"
+      ],
+      "correctIndex": 2,
+      "hint": "Nulliga jagamine on matemaatiliselt määratlemata – kasutaja peab saama sellest teada.",
+      "explanation": "Korrektseks käsitluseks tuleb jagaja nulliga võrdsust kontrollida enne jagamist ja kuvada kasutajale arusaadav veateade. Tulemus 'Infinity' oleks kasutajale segadusttekitav."
+    },
+    {
+      "id": "001_m_03",
+      "difficulty": "medium",
+      "question": "Mis vahe on `parseInt('3.7')` ja `parseFloat('3.7')` vahel?",
+      "options": [
+        "Pole vahet, mõlemad tagastavad 3.7",
+        "parseInt tagastab 3.7, parseFloat tagastab 3",
+        "Mõlemad tagastavad NaN",
+        "parseInt tagastab 3, parseFloat tagastab 3.7"
+      ],
+      "correctIndex": 3,
+      "hint": "'int' on täisarv (integer), 'float' on ujukomaarv – kumb hoiab komakoha?",
+      "explanation": "parseInt() lõikab murdosa ära ja tagastab täisarvu (3). parseFloat() säilitab kümnendkoha ja tagastab 3.7. Kalkulaatoris on parseFloat() parem valik, et toetada kümnendarve."
+    },
+    {
+      "id": "001_m_04",
+      "difficulty": "medium",
+      "question": "Kuidas teisendatakse tulemus ekraanile kuvamiseks ilma lehe uuendamiseta?",
+      "options": [
+        "window.location.reload() abil",
+        "Muutes DOM-elemendi .textContent või .innerHTML omadust",
+        "document.write() abil, mis kirjutab üle kogu lehe",
+        "Saates andmed serverile ja laadides lehe uuesti"
+      ],
+      "correctIndex": 1,
+      "hint": "DOM-manipulatsioon tähendab HTML-elemendi sisu muutmist JavaScripti abil.",
+      "explanation": "Tulemus kuvatakse, muutes resultEl.textContent väärtust. textContent uuendab elemendi teksti ilma lehe uuendamiseta, mis on SPA (Single Page Application) põhimõte."
+    },
+    {
+      "id": "001_m_05",
+      "difficulty": "medium",
+      "question": "Mis juhtub JavaScriptis, kui jagame `5 / 0` ilma erindkäsitluseta?",
+      "options": [
+        "Tulemuseks on Infinity",
+        "Programm viskab erindi (Error)",
+        "Tulemuseks on NaN",
+        "Tulemuseks on 0"
+      ],
+      "correctIndex": 0,
+      "hint": "JavaScript käitub nulliga jagamisel matemaatilisest tavast erinevalt.",
+      "explanation": "JavaScriptis tagastab 5/0 väärtuse Infinity, mitte erindi. Seetõttu peab kalkulaator ise nulliga jagamist kontrollima – JavaScript ei viska selle korral erindi automaatselt."
+    },
+    {
+      "id": "001_m_06",
+      "difficulty": "medium",
+      "question": "Mida tähendab `NaN` JavaScriptis?",
+      "options": [
+        "Null and Nothing – tühi väärtus",
+        "Not a Number – tulemus ei ole arv",
+        "New Array Name – massiivi nimi",
+        "Node Action Null – DOM-i termin"
+      ],
+      "correctIndex": 1,
+      "hint": "NaN on ingliskeelne lühend – proovi seda lahti mõtestada.",
+      "explanation": "NaN (Not a Number) tähistab kehtetut aritmeetilist tulemust, nt parseFloat('abc') annab NaN. isNaN() funktsioon võimaldab kontrollida, kas väärtus on NaN."
+    },
+    {
+      "id": "001_m_07",
+      "difficulty": "medium",
+      "question": "Miks on hea HTML, CSS ja JavaScript eraldi failidesse jagada?",
+      "options": [
+        "Brauser nõuab seda standardi järgi",
+        "Eraldi failid laadivad alati kiiremini",
+        "See muudab koodi loetavamaks, hooldatavamaks ja meeskonnatöö lihtsamaks",
+        "See on nõutud ainult suuremates projektides"
+      ],
+      "correctIndex": 2,
+      "hint": "Kujuta ette, et pead 6 kuu pärast seda koodi muutma – kumb lahendus oleks lihtsam?",
+      "explanation": "Separation of Concerns (muredepõhine eraldamine) tähendab, et igal failil on üks vastutus. HTML on struktuur, CSS on kujundus, JS on loogika. See muudab koodi loetavamaks ja meeskonnatöö lihtsamaks."
+    },
+    {
+      "id": "001_m_08",
+      "difficulty": "medium",
+      "question": "Kuidas kontrollida enne arvutamist, kas kasutaja on mõlemasse väljasse arvu sisestanud?",
+      "options": [
+        "if (num1 && num2) – truthy check",
+        "if (num1.length > 0 && num2.length > 0) – pikkuse kontroll",
+        "if (typeof num1 === 'number') – tüübikontroll stringile",
+        "if (!isNaN(num1) && !isNaN(num2)) – NaN-kontroll"
+      ],
+      "correctIndex": 3,
+      "hint": "parseFloat('') tagastab NaN – kuidas seda kontrollida?",
+      "explanation": "isNaN() on korrektne viis kontrollida, kas teisenduse tulemus on kehtiv arv. if (num1 && num2) annab valetulemuse, kui kasutaja sisestab nulli."
+    },
+    {
+      "id": "001_m_09",
+      "difficulty": "medium",
+      "question": "Milline CSS pseudo-klass rakendub nupule, kui kasutaja hiirega selle kohal viibib?",
+      "options": [
+        ":active",
+        ":hover",
+        ":focus",
+        ":visited"
+      ],
+      "correctIndex": 1,
+      "hint": "See pseudo-klass nimetatakse ingliskeelse sõna järgi, mis tähendab 'hõljuma'.",
+      "explanation": ":hover pseudo-klass rakendub elemendile, kui kasutaja hiirekursor on selle kohal. See võimaldab lisada visuaalset tagasisidet, nt muuta nupu taustavärvi."
+    },
+    {
+      "id": "001_m_10",
+      "difficulty": "medium",
+      "question": "Mida teeb `switch` avaldis selles lahenduses?",
+      "options": [
+        "Kontrollib valitud tehte väärtust ja täidab vastava arvutusloogika",
+        "Lülitab CSS-i stiili sisse ja välja",
+        "Vahetab HTML-elementide järjekorda",
+        "Loeb localStorage'ist andmeid"
+      ],
+      "correctIndex": 0,
+      "hint": "switch kontrollib ühte muutujat mitme erineva väärtuse vastu.",
+      "explanation": "switch(op) kontrollib, milline tehe on valitud ('add', 'sub', 'mul', 'div') ja täidab vastava arvutuse. See on alternatiiv pikale if-else ahelale ja on tehte valikul loetavam."
+    },
+    {
+      "id": "001_h_01",
+      "difficulty": "hard",
+      "question": "Milline turvarisk tekib, kui kasutaja sisend lisataks otse `innerHTML`-i kaudu tulemusse?",
+      "options": [
+        "XSS (Cross-Site Scripting) – brauser täidab kasutaja sisestatud koodi",
+        "SQL Injection – andmebaas saab ründe",
+        "CSRF – päring tehakse teise kasutaja nimel",
+        "Buffer overflow – mälu läheb üle"
+      ],
+      "correctIndex": 0,
+      "hint": "innerHTML interpreteerib HTML-i ja JavaScripti – mis juhtub, kui kasutaja sisestab `<script>alert('hack')</script>`?",
+      "explanation": "XSS lubab ründajal sisestada pahatahtlikku JavaScripti koodi, mida brauser täidab. textContent on turvalisem, kuna see kuvab teksti sõna-sõnalt, ilma HTML-i interpreteerimata."
+    },
+    {
+      "id": "001_h_02",
+      "difficulty": "hard",
+      "question": "Miks annab `0.1 + 0.2` JavaScriptis tulemuse `0.30000000000000004`?",
+      "options": [
+        "IEEE 754 ujukoma standardist tulenev binaaresituse täpsusviga",
+        "JavaScript on kehva programmeerimiskeel",
+        "parseFloat() funktsioon lisab viimased numbrid",
+        "Brauser arvutab valesti aeglase protsessori tõttu"
+      ],
+      "correctIndex": 0,
+      "hint": "Kuidas arvuti esitab murdarvusid kahendkoodis – kas kõik kümnendfraktsioonid on täpselt esitatavad?",
+      "explanation": "IEEE 754 kahendujukoma standard ei suuda täpselt esitada kõiki kümnendfraktsioone, nt 0.1. See on fundamentaalne arvutiarhitektuuri piirang, mida kõik keeled, mis kasutavad floating-point aritmeetikat, jagavad. toFixed(10) aitab kuvamisel."
+    },
+    {
+      "id": "001_h_03",
+      "difficulty": "hard",
+      "question": "Kuidas parandada kalkulaatorit nii, et see käsitleks ka juhtumit, kui kasutaja sisestab arvu asemel tähe?",
+      "options": [
+        "Kasutada type='text' inputil ja ignoreerida viga",
+        "Kasutada isNaN() kontrolli pärast parseFloat()-i ja kuvada veateade",
+        "Kasutada try-catch blokki parseFloat() ümber",
+        "Keelata klaviatuur CSS-iga (pointer-events: none)"
+      ],
+      "correctIndex": 1,
+      "hint": "parseFloat('abc') tagastab NaN – kuidas seda tuvastada?",
+      "explanation": "parseFloat('abc') tagastab NaN, mitte erindi. Seetõttu on isNaN()-kontroll korrektne lahendus. try-catch ei aita siin, kuna parseFloat() ei viska erindi. Valideerimise järel kuvame kasutajale arusaadava veateate."
+    },
+    {
+      "id": "001_h_04",
+      "difficulty": "hard",
+      "question": "Miks on `===` operaator parem kui `==` JavaScriptis?",
+      "options": [
+        "=== kontrollib nii väärtust kui tüüpi, == teeb automaatse tüübiteisenduse, mis võib anda ootamatuid tulemusi",
+        "=== on kiirem täitmise poolest",
+        "== töötab ainult stringidega",
+        "=== on uuem syntax, mis töötab ainult ES6+"
+      ],
+      "correctIndex": 0,
+      "hint": "Proovi konsoolis: 0 == false – mis tulemus tuleb? Proovi 0 === false.",
+      "explanation": "== teeb tüübiteisenduse: '5' == 5 on true, mis võib anda ettenägematuid vigu. === kontrollib mõlemat – nii tüüpi kui väärtust. Hea tava on alati === kasutada, et vältida ootamatuid teisendusi."
+    },
+    {
+      "id": "001_h_05",
+      "difficulty": "hard",
+      "question": "Kuidas lisada kalkulaatorile klaviatuuriga arvutamise tugi (Enter klahv)?",
+      "options": [
+        "Lisada window.onkeypress = calculate",
+        "Lisada document.addEventListener('keydown', e => { if (e.key === 'Enter') form.requestSubmit() })",
+        "Submit-nupp reageerib automaatselt Enter-klahvile, lisatöö pole vajalik",
+        "Kasutada HTML accesskey atribuuti"
+      ],
+      "correctIndex": 2,
+      "hint": "Vormi sees asuv nupp ja Enter-klahv – kas need on juba seotud?",
+      "explanation": "HTML-vormi submit-nupp käivitub automaatselt, kui kasutaja vajutab Enter mis tahes vormi input-väljas. Seetõttu juba toimib Enter-klahv – erilisi kuulajaid pole vaja lisada."
+    },
+    {
+      "id": "001_h_06",
+      "difficulty": "hard",
+      "question": "Mis on `const` ja `let` kasutamise eelis `var`-i ees?",
+      "options": [
+        "const ja let on kiiremad täitmise poolest",
+        "var ei tööta kaasaegsetes brauserites",
+        "const ja let toetavad rohkem andmetüüpe",
+        "const ja let on plokiulatusega, vähendades globaalset olekut ja ulatusega seotud vigu"
+      ],
+      "correctIndex": 3,
+      "hint": "Mõtle ulatusele (scope) – var on funktsiooniga, const/let on plokiga.",
+      "explanation": "var on funktsiooniulatusega ja hoisted, mis võib põhjustada ootamatuid käitumisi. const ja let on plokiulatusega (if, for, {} sees), mis muudab koodi ennustatavamaks ja vähendab kõrvalmõjusid."
+    },
+    {
+      "id": "001_h_07",
+      "difficulty": "hard",
+      "question": "Kuidas muuta kalkulaator ligipääsetavamaks (accessibility) ekraanilugejate kasutajatele?",
+      "options": [
+        "Lisada suuremad fondid CSS-iga",
+        "Kasutada ainult klahvistikupõhist navigatsiooni",
+        "Lisada ARIA atribuudid (aria-label, aria-live) ja tagada semantiline HTML-struktuur",
+        "Ligipääsetavus pole veebirakendustele oluline"
+      ],
+      "correctIndex": 2,
+      "hint": "ARIA (Accessible Rich Internet Applications) on standard ekraanilugejatega suhtlemiseks.",
+      "explanation": "aria-live='polite' atribuut tulemuse elemendil annab ekraanilugejale teada uutest tulemustest. aria-label kirjeldab sisendi eesmärki. Semantiline HTML (label, form, button) on ligipääsetavuse alus."
+    },
+    {
+      "id": "001_h_08",
+      "difficulty": "hard",
+      "question": "Miks on selles lahenduses `calculate()` eraldi funktsioon, mitte loogika otse submit-kuulaja sees?",
+      "options": [
+        "Brauser nõuab seda",
+        "Eraldi funktsioon töötab kiiremini",
+        "See võimaldab loogika eraldamist ja unit-testide kirjutamist ilma DOM-ita",
+        "See on kohustuslik ES6 standardis"
+      ],
+      "correctIndex": 2,
+      "hint": "Mõtle testide kirjutamisele – kumb on lihtsam testida, eraldiseisev funktsioon või DOM-sündmusega seotud kood?",
+      "explanation": "Eraldades arvutusloogika puhtaks funktsiooniks (pure function) saab seda testida ilma brauserit käivitamata. calculate(3, 0, 'div') saab kutsuda otse testis. See on single responsibility principle'i rakendamine."
+    },
+    {
+      "id": "001_h_09",
+      "difficulty": "hard",
+      "question": "Millist probleemi võib tekitada `innerHTML = result` kasutamine `textContent = result` asemel?",
+      "options": [
+        "innerHTML on aeglasem",
+        "textContent ei tööta vanades brauserites",
+        "innerHTML kustutab eelmised elemendid",
+        "innerHTML parsib stringi HTML-ina, lubades XSS-rünnakuid, textContent kuvab teksti sõna-sõnalt"
+      ],
+      "correctIndex": 3,
+      "hint": "Kui result sisaldab `<script>` silti, siis mis juhtub kummagi puhul?",
+      "explanation": "innerHTML interpretatsioon võimaldab XSS-rünnakuid: kui result = '<img src=x onerror=alert(1)>', täidab brauser koodi. textContent kuvab selle sõna-sõnalt ohutult. Kasutaja kontrollitava sisu kuvamisel tuleb alati eelistada textContent."
+    },
+    {
+      "id": "001_h_10",
+      "difficulty": "hard",
+      "question": "Kuidas testida `calculate()` funktsiooni automaatselt, ilma brauserit käivitamata?",
+      "options": [
+        "Kirjutada unit-testid (nt Jest raamistikuga) ja käivitada Node.js-is",
+        "Kasutada Chrome DevTools konsooli käsitsi",
+        "Kasutada CSS validaatorit",
+        "Automaatne testimine pole JavaScriptis võimalik"
+      ],
+      "correctIndex": 0,
+      "hint": "On spetsiaalsed tööriistad JavaScripti koodi automaatseks testimiseks.",
+      "explanation": "Jest on populaarne JavaScript testiraamistik. test('liitmine', () => { expect(calculate(2, 3, 'add')).toBe(5) }) kontrollib automaatselt, et funktsioon töötab õigesti. Seda saab käivitada Node.js-is ilma brauserita."
+    }
+  ]
+}
