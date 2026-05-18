@@ -3,44 +3,44 @@
     {
       "id": "001_e_01",
       "difficulty": "easy",
-      "question": "Mis on selle ülesande peamine eesmärk?",
+      "question": "Kuidas loetakse kalkulaatoris kasutaja sisestatud arvu väärtus HTML-i sisendväljast?",
       "options": [
-        "Luua nelja põhitehte kalkulaator",
-        "Luua veebipõhine mäng",
-        "Luua andmebaasi haldussüsteem",
-        "Luua pildide galerii"
+        "document.getElementById('num1').innerHTML",
+        "document.getElementById('num1').text",
+        "document.getElementById('num1').getAttribute('value')",
+        "document.getElementById('num1').value"
       ],
-      "correctIndex": 0,
-      "hint": "Loe ülesande kirjeldust – esimene lause ütleb seda väga otseselt.",
-      "explanation": "Ülesande eesmärk on luua veebipõhine kalkulaator, mis toetab liitmist, lahutamist, korrutamist ja jagamist."
+      "correctIndex": 3,
+      "hint": "Elemendil on omadus, mis tagastab hetkel sisestatud teksti – see ei ole innerHTML.",
+      "explanation": ".value tagastab sisendvälja praeguse sisu. innerHTML on tühi, kuna input-elemendil pole lapselemente. getAttribute('value') tagastab HTML-is kirjutatud vaikeväärtuse, mitte seda, mida kasutaja on sisestanud."
     },
     {
       "id": "001_e_02",
       "difficulty": "easy",
-      "question": "Millisesse faili on kirjutatud selle rakenduse JavaScripti loogika?",
+      "question": "Milline koodinäide teisendab HTML-sisendi stringi arvuks enne arvutamist?",
       "options": [
-        "script.js",
-        "index.html",
-        "data.json",
-        "style.css"
+        "let n = input.value.parseInt()",
+        "let n = Number(input.value)",
+        "let n = input.value.toNumber()",
+        "let n = Math.toInt(input.value)"
       ],
-      "correctIndex": 0,
-      "hint": "JavaScript-loogika kirjutatakse tavaliselt `.js` laiendiga faili.",
-      "explanation": "script.js sisaldab kogu JavaScripti loogika – sündmuste kuulajad, arvutamise funktsiooni ja DOM-i uuendamise."
+      "correctIndex": 1,
+      "hint": "Number() on globaalne JavaScripti funktsioon – kuidas seda kutsuda?",
+      "explanation": "Number(input.value) kutsub globaalset teisendamisfunktsiooni, andes argumendina sisendi väärtuse. parseInt() ja toNumber() on meetodid, mida stringil otse kutsuda ei saa; Math.toInt() ei eksisteeri."
     },
     {
       "id": "001_e_03",
       "difficulty": "easy",
-      "question": "Mitu põhitehet peab see kalkulaator toetama?",
+      "question": "Mis väärtuse tagastab `parseFloat('')`, kui kasutaja jätab sisendvälja tühjaks?",
       "options": [
-        "2 (liitmine ja lahutamine)",
-        "4 (liitmine, lahutamine, korrutamine, jagamine)",
-        "3 (liitmine, lahutamine, korrutamine)",
-        "6 (sh astendamine ja juurimine)"
+        "0",
+        "'' (tühi string)",
+        "undefined",
+        "NaN"
       ],
-      "correctIndex": 1,
-      "hint": "Vaata ülesande nõuete loendit – kõik tehted on seal kirjas.",
-      "explanation": "Ülesanne nõuab täpselt nelja tehte toetamist: liitmine (+), lahutamine (−), korrutamine (×) ja jagamine (÷)."
+      "correctIndex": 3,
+      "hint": "Proovi brauseri konsoolis: parseFloat('') – saad arvu?",
+      "explanation": "parseFloat('') ei suuda tühja stringi arvuks teisendada ja tagastab NaN (Not a Number). Seetõttu peab kalkulaator enne arvutamist kontrollima isNaN() abil, kas kasutaja sisestas kehtiva arvu."
     },
     {
       "id": "001_e_04",
@@ -227,16 +227,16 @@
     {
       "id": "001_m_07",
       "difficulty": "medium",
-      "question": "Miks on hea HTML, CSS ja JavaScript eraldi failidesse jagada?",
+      "question": "Mis väärtuse tagastab `document.getElementById('op').value`, kui HTML-s on `<option value=\"add\">+</option>` ja kasutaja on valinud `+`?",
       "options": [
-        "Brauser nõuab seda standardi järgi",
-        "Eraldi failid laadivad alati kiiremini",
-        "See parandab koodi loetavust ja hooldatavust",
-        "See on nõutud ainult suuremates projektides"
+        "'+'",
+        "'plus'",
+        "'add'",
+        "'+' ja 'add' korraga"
       ],
       "correctIndex": 2,
-      "hint": "Kujuta ette, et pead 6 kuu pärast seda koodi muutma – kumb lahendus oleks lihtsam?",
-      "explanation": "Separation of Concerns (muredepõhine eraldamine) tähendab, et igal failil on üks vastutus. HTML on struktuur, CSS on kujundus, JS on loogika. See muudab koodi loetavamaks ja meeskonnatöö lihtsamaks."
+      "hint": "value atribuut ja kuvatav tekst võivad olla erinevad – kumb neist loetakse .value kaudu?",
+      "explanation": ".value tagastab option-elemendi value atribuudi ('add'), mitte kuvatava teksti ('+'). Seda väärtust kasutatakse switch-lauses, et otsustada, millist tehet sooritada."
     },
     {
       "id": "001_m_08",
@@ -255,16 +255,16 @@
     {
       "id": "001_m_09",
       "difficulty": "medium",
-      "question": "Milline CSS pseudo-klass rakendub nupule, kui kasutaja hiirega selle kohal viibib?",
+      "question": "Millises järjekorras peaks kalkulaatori funktsioon sammud täitma?",
       "options": [
-        ":active",
-        ":hover",
-        ":focus",
-        ":visited"
+        "sisendite lugemine → arvutamine → kuvamine → valideerimine",
+        "valideerimine → arvuks teisendamine → arvutamine → kuvamine",
+        "kuvamine → sisendite lugemine → valideerimine → arvutamine",
+        "arvutamine → valideerimine → kuvamine → sisendite lugemine"
       ],
       "correctIndex": 1,
-      "hint": "See pseudo-klass nimetatakse ingliskeelse sõna järgi, mis tähendab 'hõljuma'.",
-      "explanation": ":hover pseudo-klass rakendub elemendile, kui kasutaja hiirekursor on selle kohal. See võimaldab lisada visuaalset tagasisidet, nt muuta nupu taustavärvi."
+      "hint": "Mis juhtub, kui arvutad enne valideerimist – saad nulliga jagada ilma kontrollita?",
+      "explanation": "Korrektne järjestus: esmalt valideeri (kas sisendid on arvud, kas jagaja pole null), seejärel teisenda parseFloat()-iga, arvuta tehe, kuva tulemus. Valideerimine peab tulema esimesena, et vältida vigaseid arvutusi."
     },
     {
       "id": "001_m_10",
