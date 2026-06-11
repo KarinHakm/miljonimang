@@ -7,8 +7,8 @@
       "options": [
         "Funktsioon, mis salvestab andmeid localStorage'i",
         "Funktsioon, mis laeb andmeid võrgust ja tagastab Promise'i",
-        "CSS-i meetod lehekülje sisu laadimiseks",
-        "HTML-atribuut piltide laadimiseks"
+        "CSS-i meetod, mis laadib väliseid stiilifaile lehele",
+        "HTML-atribuut, mis määrab piltide laadimisallika"
       ],
       "correctIndex": 1,
       "hint": "fetch() on sisseehitatud brauseri API – mida see teeb võrgu ja andmetega?",
@@ -20,9 +20,9 @@
       "question": "Mida teeb `response.json()` meetod?",
       "options": [
         "Teisendab JavaScripti objekti JSON-stringiks",
-        "Saadab JSON-andmed serverile",
+        "Saadab JSON-andmed serverile automaatse POST-päringuna",
         "Parsib HTTP-vastuse keha JSON-iks ja tagastab Promise'i",
-        "Kuvab JSON-i brauseri konsoolis"
+        "Kuvab JSON-i struktuuri brauseri konsoolis loetavalt"
       ],
       "correctIndex": 2,
       "hint": "response.json() loeb vastuse keha – mida see selle sisuga teeb?",
@@ -33,10 +33,10 @@
       "difficulty": "easy",
       "question": "Mida tähendab `async` märksõna funktsiooni ees?",
       "options": [
-        "Funktsioon käivitub eraldi protsessis",
-        "Funktsioon on kiirem kui tavaline funktsioon",
-        "Funktsioon tagastab alati Promise'i ja lubab `await` kasutamist",
-        "Funktsioon ei saa parameetreid vastu võtta"
+        "Funktsioon käivitub eraldi lõimes teistest sõltumatult",
+        "Funktsioon töötab kiiremini tänu paralleelsele täitmisele",
+        "Funktsioon tagastab Promise'i ja lubab `await` kasutada",
+        "Funktsioon ei võta vastu argumente ega tagasta väärtusi"
       ],
       "correctIndex": 2,
       "hint": "async lubab funktsiooni sees kasutada spetsiaalset märksõna – millist?",
@@ -47,10 +47,10 @@
       "difficulty": "easy",
       "question": "Mida tähendab `await` märksõna `fetch()` ees?",
       "options": [
-        "Käivitab fetch() kaks korda",
-        "Peatab funktsiooni täitmise kuni Promise lahendub ja tagastab tulemuse",
+        "Käivitab fetch() päringu kaks korda järjestikku",
+        "Peatab täitmise kuni Promise lahendub ja tagastab tulemuse",
         "Muudab fetch() sünkroonseks kogu rakenduse jaoks",
-        "Salvestab vastuse vahemällu"
+        "Salvestab fetch() vastuse brauseri vahemällu automaatselt"
       ],
       "correctIndex": 1,
       "hint": "await tähendab 'oota' – mida täpselt oodatakse?",
@@ -61,10 +61,10 @@
       "difficulty": "easy",
       "question": "Mis on JSON?",
       "options": [
-        "JavaScripti teek andmete visualiseerimiseks",
-        "Brauseri sisseehitatud andmebaas",
-        "Teksti­põhine andmevahetus­formaat, mis põhineb JavaScripti objekti süntaksil",
-        "HTTP-päringute protokoll"
+        "JavaScripti teegistik andmete renderdamiseks ja visualiseerimiseks",
+        "Brauseri sisseehitatud andmebaas, mis asendab serveripoolset salvestust",
+        "Tekstipõhine andmevahetusformaat, mis põhineb JS objekti süntaksil",
+        "HTTP-protokoll struktureeritud andmete edastamiseks serveriga"
       ],
       "correctIndex": 2,
       "hint": "JSON = JavaScript Object Notation – mis see lühend ütleb?",
@@ -75,10 +75,10 @@
       "difficulty": "easy",
       "question": "Mis on Promise JavaScriptis?",
       "options": [
-        "Funktsioon, mis käivitub kohe",
-        "Objekt, mis esindab tulevikus valmivat (või ebaõnnestuvat) operatsiooni",
-        "Massiiv, mis salvestab andmed järjekorras",
-        "Brauseri turvapoliitika"
+        "Funktsioon, mis käivitub kohe ja tagastab tulemuse",
+        "Objekt, mis esindab asünkroonselt valmivat operatsiooni",
+        "Massiiv, mis salvestab andmed saabumise järjekorras",
+        "Brauseri turvapoliitika ressursipäringute piiramiseks"
       ],
       "correctIndex": 1,
       "hint": "Promise tähendab 'lubadus' – lubadus millegi kohta, mis juhtub tulevikus.",
@@ -119,7 +119,7 @@
       "options": [
         "Tagastab uue massiivi teisendatud elementidega",
         "Filtreerib massiivi elemendid tingimuse järgi",
-        "Käivitab antud funktsiooni korra iga massiivi elemendi jaoks",
+        "Käivitab antud funktsiooni iga massiivi elemendi jaoks",
         "Liidab kõik massiivi elemendid üheks väärtuseks"
       ],
       "correctIndex": 2,
@@ -145,10 +145,10 @@
       "difficulty": "medium",
       "question": "Miks tuleb `fetch()` ees kasutada `await`?",
       "options": [
-        "Muidu fetch() ei käivitu üldse",
-        "fetch() on asünkroonne – ilma await-ta jätkub kood kohe, enne kui vastus on saabunud",
-        "await muudab fetch() tulemuse stringiks",
-        "await on vajalik ainult POST-päringute puhul"
+        "Muidu fetch() ei käivitu üldse ja tagastab automaatselt undefined",
+        "fetch() on asünkroonne – ilma await-ta jätkub kood kohe edasi",
+        "await teisendab fetch() tulemuse automaatselt JSON-stringiks",
+        "await on kasutatav ainult POST- ja PUT-päringute korral"
       ],
       "correctIndex": 1,
       "hint": "Mis juhtub koodiga, mis järgneb fetch()-ile, kui me ei oota vastust?",
@@ -173,10 +173,10 @@
       "difficulty": "medium",
       "question": "Miks ei piisa `try/catch`-ist `fetch()`-i kõigi vigade püüdmiseks?",
       "options": [
-        "try/catch ei tööta async funktsioonides",
-        "fetch() viskab erindi ainult võrguvea korral, mitte HTTP 404/500 puhul",
-        "try/catch on async koodis liiga aeglane",
-        "fetch() ei toeta try/catch süntaksit"
+        "try/catch ei tööta async-funktsioonides ega Promise-ketis",
+        "fetch() viskab erindi ainult võrguvea, mitte HTTP 404/500 korral",
+        "try/catch tekitab async-koodis tarbetu täitmisaja viivituse",
+        "fetch() ei ühildu try/catch süntaksiga asünkroonses koodis"
       ],
       "correctIndex": 1,
       "hint": "Mis vahe on võrguveal ja HTTP veastaatuskoodil?",
@@ -187,10 +187,10 @@
       "difficulty": "medium",
       "question": "Mis vahe on `response.json()` ja `response.text()` vahel?",
       "options": [
-        "Pole vahet, mõlemad tagastavad sama tulemuse",
-        "response.json() parsib JSON-iks, response.text() tagastab tekstina",
-        "response.text() on kiirem, kuid vähem täpne",
-        "response.json() töötab ainult GET-päringutega"
+        "Pole vahet, mõlemad tagastavad täpselt samasuguse tulemuse",
+        "response.json() parsib JSON-iks, response.text() tekstina",
+        "response.text() on kiirem ja seetõttu alati eelistatum valik",
+        "response.json() töötab ainult GET- ja OPTIONS-päringutega"
       ],
       "correctIndex": 1,
       "hint": "Mõtle, mis vormingus su andmed on – JSON või lihttekst?",
@@ -271,10 +271,10 @@
       "difficulty": "medium",
       "question": "Miks peaks veakäsitluses kasutama `console.error(err)` lisaks kasutajale teate kuvamisele?",
       "options": [
-        "console.error() on kohustuslik, muidu fetch() ei tööta",
-        "console.error() aitab arendajal debugida, kasutaja ei näe tehnilist viga",
-        "console.error() saadab veateate serverisse",
-        "Ilma console.error()-ita kukub rakendus kokku"
+        "console.error() on kohustuslik, muidu fetch() ei käivitu",
+        "console.error() logib vea detailid arendajale, kasutajale mitte",
+        "console.error() saadab veateate automaatselt serverisse logima",
+        "Ilma console.error()-ita katkeb kogu rakendus viivitamatult"
       ],
       "correctIndex": 1,
       "hint": "Mis on kasutajale nähtav vs mis on arendajale nähtav?",
@@ -285,10 +285,10 @@
       "difficulty": "hard",
       "question": "Mis on CORS ja millal see `fetch()`-i takistab?",
       "options": [
-        "CORS on brauseri mälu puhastamise mehhanism",
-        "CORS on JSON-i valideerimise standard",
+        "CORS on brauseri vahemälu puhastamise ja optimeerimise mehhanism",
+        "CORS on JSON-i automaatse valideerimise standard päringutes",
         "CORS blokeerib fetch()-i teisele päritolule ilma serveri loata",
-        "CORS mõjutab ainult POST-päringuid"
+        "CORS mõjutab ainult POST-päringuid, mitte GET-päringuid"
       ],
       "correctIndex": 2,
       "hint": "CORS = Cross-Origin Resource Sharing – mis on 'origin' ja miks see oluline on?",
@@ -299,10 +299,10 @@
       "difficulty": "hard",
       "question": "Kuidas laadida mitu JSON-andmestikku korraga ja oodata kõiki?",
       "options": [
-        "Kasutada `await fetch()` mitu korda järjest",
-        "Kasutada Promise.all([fetch(url1), fetch(url2)]) paralleelseks laadimiseks",
-        "fetch() ei toeta mitut samaaegset päringut",
-        "Kasutada `async.parallel()` funktsiooni"
+        "Kasutada await fetch() mitu korda järjest iga urli jaoks",
+        "Kasutada Promise.all([fetch(url1), fetch(url2)]) paralleelselt",
+        "fetch() ei toeta mitut samaaegset päringut brauserist",
+        "Kasutada async.parallel() funktsiooni mitme päringu jaoks"
       ],
       "correctIndex": 1,
       "hint": "Järjestikused await-id ootavad üksteist – kuidas teha neid samaaegselt?",
@@ -313,10 +313,10 @@
       "difficulty": "hard",
       "question": "Mis probleem tekib, kui fetch()-i vastus saabub pärast elemendi eemaldamist DOM-ist?",
       "options": [
-        "fetch() tühistatakse automaatselt",
-        "Brauser blokeerib vastuse",
+        "fetch() tühistatakse automaatselt, kui kasutaja lehelt lahkub",
+        "Brauser blokeerib vastuse, kuna viidatud element on kustutatud",
         "Kood üritab uuendada DOM-elementi, mida enam pole",
-        "Promise jääb igavesti pooleli"
+        "Promise jääb lahendamata ja mälu ei vabastata kunagi"
       ],
       "correctIndex": 2,
       "hint": "Mõtle: kasutaja navigeerib lehelt ära enne, kui vastus saabub.",
@@ -341,10 +341,10 @@
       "difficulty": "hard",
       "question": "Mis vahe on `Promise.all()` ja `Promise.allSettled()` vahel vigade käsitlemisel?",
       "options": [
-        "Pole vahet, mõlemad käituvad identotselt",
+        "Pole vahet, mõlemad käituvad vigade korral identotselt",
         "Promise.all() ebaõnnestub kohe; .allSettled() ootab kõiki",
-        "Promise.allSettled() on kiirem",
-        "Promise.all() töötab ainult fetch()-iga"
+        "Promise.allSettled() on kiirem tänu paralleelkäsitlusele",
+        "Promise.all() töötab ainult fetch()-iga, mitte muude jaoks"
       ],
       "correctIndex": 1,
       "hint": "allSettled = kõik 'settled' (lahendunud) – olenemata õnnestumisest.",
@@ -355,10 +355,10 @@
       "difficulty": "hard",
       "question": "Kuidas lisada `fetch()`-ile päised (headers), nt autentimise jaoks?",
       "options": [
-        "Lisada päised URL-i lõppu parameetritena",
+        "Lisada päised URL-i lõppu ?key=value kujul päringuparameetritena",
         "Kasutada fetch.setHeader() meetodit enne päringut",
         "Edastada päised fetch()-ile teise argumendina options-objektis",
-        "Päiseid ei saa fetch()-iga saata"
+        "Päiseid ei saa fetch()-iga saata, kasutada XMLHttpRequest"
       ],
       "correctIndex": 2,
       "hint": "fetch() teine parameeter on options-objekt – mida see sisaldada võib?",
@@ -369,10 +369,10 @@
       "difficulty": "hard",
       "question": "Mis on 'race condition' fetch()-i kontekstis ja kuidas seda vältida?",
       "options": [
-        "Olukord, kus fetch() on liiga kiire",
-        "Olukord, kus hilisema päringu vastus kirjutab üle varasema õige vastuse",
-        "Race condition tekib ainult POST-päringute puhul",
-        "fetch()-il pole race condition probleemi"
+        "Olukord, kus fetch() käivitub kiiremini kui server jõuab vastata",
+        "Olukord, kus hilisem vastus kirjutab üle varasema päringu tulemuse",
+        "Race condition tekib ainult POST-päringute samaaegsel käivitamisel",
+        "fetch()-il pole race condition probleemi tänu Promise-ahelale"
       ],
       "correctIndex": 1,
       "hint": "Kasutaja tippib kiiresti otsingukasti – saadame päringu iga klahvivajutuse peale. Mis võib valesti minna?",
@@ -383,10 +383,10 @@
       "difficulty": "hard",
       "question": "Kuidas implementeerida fetch()-ile automaatne uuesti-proovimise loogika (retry)?",
       "options": [
-        "fetch() teeb seda automaatselt",
-        "Kasutada fetch.retry(3) parameetrit",
+        "fetch() teeb seda automaatselt, kui lisada retry-konfiguratsioon",
+        "Kasutada fetch.retry(3) parameetrit koos timeout-seadistusega",
         "Kutsuda fetch() rekursiivselt koos katseloenduri ja piirmääraga",
-        "Retry-loogika on võimalik ainult serveripoolselt"
+        "Retry-loogika on teostatav ainult serveri proxy-kihil"
       ],
       "correctIndex": 2,
       "hint": "Rekursioon + loendur + piirmäär = retry.",
@@ -397,9 +397,9 @@
       "difficulty": "hard",
       "question": "Mis on Content Security Policy (CSP) ja kuidas see mõjutab fetch()-i?",
       "options": [
-        "CSP on JSON-i krüpteerimise standard",
-        "CSP on HTTP-päis, mis piirab, millistele päritolule fetch() saata tohib",
-        "CSP mõjutab ainult CSS-faile",
+        "CSP on JSON-i krüpteerimisstandard API-kommunikatsiooni jaoks",
+        "CSP on HTTP-päis, mis piirab fetch()-i sihtpäritolud",
+        "CSP mõjutab ainult CSS- ja fontifailide laadimist brauseris",
         "CSP on ainult serveri turvamehhanism, mis ei mõjuta brauserit"
       ],
       "correctIndex": 1,
@@ -411,10 +411,10 @@
       "difficulty": "hard",
       "question": "Kuidas kasutada `fetch()` koos `ReadableStream`-iga suurte andmemahtude järkjärguliseks lugemiseks?",
       "options": [
-        "fetch() laeb alati kõik andmed korraga mällu",
-        "Kasutada response.stream() meetodit",
-        "Kasutada response.body.getReader() andmete tükkhaaval lugemiseks",
-        "Suuri andmeid ei saa fetch()-iga laadida"
+        "fetch() laeb kõik andmed korraga mällu ilma puhverdamiseta",
+        "Kasutada response.stream() meetodit tükkhaaval lugemiseks",
+        "Kasutada response.body.getReader() tükkhaaval lugemiseks",
+        "Suuri andmeid ei saa fetch()-iga laadida, kasutada WebSocket"
       ],
       "correctIndex": 2,
       "hint": "response.body on ReadableStream – kuidas seda tükkhaaval lugeda?",

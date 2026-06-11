@@ -299,10 +299,10 @@
       "difficulty": "hard",
       "question": "Miks annab `0.1 + 0.2` JavaScriptis tulemuse `0.30000000000000004`?",
       "options": [
-        "IEEE 754 ujukoma standard ei suuda esitada 0.1 täpselt",
-        "JavaScriptil puudub täpne aritmeetikateek",
+        "IEEE 754 kahendujukoma ei suuda täpselt esitada 0.1",
+        "JavaScriptis puudub eraldi täisarv- ja murdarvutüüp",
         "parseFloat() ümardab tulemuse protsessori käsuga",
-        "Brauser arvutab murdarve kümnendsüsteemis"
+        "Brauser kasutab murdarve arvutades kümnendsüsteemi"
       ],
       "correctIndex": 0,
       "hint": "Kuidas arvuti esitab murdarvusid kahendkoodis – kas kõik kümnendfraktsioonid on täpselt esitatavad?",
@@ -355,9 +355,9 @@
       "difficulty": "hard",
       "question": "Mis on `const` ja `let` kasutamise eelis `var`-i ees?",
       "options": [
-        "const ja let täidavad käsud kiiremini",
-        "var ei tööta kaasaegsetes brauserites",
-        "const ja let toetavad rohkem andmetüüpe",
+        "const ja let käivitavad käsud kiiremini tänu JIT-optimeerile",
+        "var ei tööta enam kaasaegsetes ES6-ga ühilduvates brauserites",
+        "const ja let toetavad rohkem andmetüüpe kui var muutuja",
         "const ja let on plokiulatusega, var funktsiooniulatusega"
       ],
       "correctIndex": 3,
@@ -397,9 +397,9 @@
       "difficulty": "hard",
       "question": "Millist probleemi võib tekitada `innerHTML = result` kasutamine `textContent = result` asemel?",
       "options": [
-        "innerHTML on aeglasem kui textContent",
-        "textContent ei tööta vanades brauserites",
-        "innerHTML kustutab kõik eelmised elemendid",
+        "innerHTML on märkimisväärselt aeglasem kui textContent",
+        "textContent ei tööta vanades IE-brauserites korrektselt",
+        "innerHTML kustutab alati kõik eelmised lapselemendid",
         "innerHTML parsib HTML-ina ja lubab XSS-rünnakuid"
       ],
       "correctIndex": 3,

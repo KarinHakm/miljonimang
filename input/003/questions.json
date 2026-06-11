@@ -159,10 +159,10 @@
       "difficulty": "medium",
       "question": "Mis vahe on `localStorage` ja `sessionStorage` vahel?",
       "options": [
-        "localStorage püsib brauseri sulgemisel, sessionStorage kustutatakse",
-        "Pole vahet, need on sünonüümid",
+        "localStorage säilib sulgemisel, sessionStorage kustutatakse",
+        "Pole vahet, mõlemad on täielikult sünonüümsed valikud",
         "localStorage on serveris, sessionStorage brauseris",
-        "sessionStorage mahub rohkem andmeid"
+        "sessionStorage mahutab märkimisväärselt rohkem andmeid"
       ],
       "correctIndex": 0,
       "hint": "session = seanss, ühe seansi jooksul.",
@@ -173,10 +173,10 @@
       "difficulty": "medium",
       "question": "Mida teeb `renderTodos()` funktsioon pärast iga muudatust?",
       "options": [
-        "Tühjendab nimekirja ja renderdab kõik uuesti localStorage'ist",
-        "Lisab ainult uue ülesande eelmisi puutumata",
-        "Salvestab andmed serverisse",
-        "Valideerib sisestatud andmed"
+        "Tühjendab loendi ja renderdab kõik uuesti localStorage'ist",
+        "Lisab ainult uue ülesande, eelmisi elemente puutumata",
+        "Salvestab kõik muudatused serverisse ühekordse päringuna",
+        "Valideerib sisestatud ülesande tekstisisuga nõuete vastu"
       ],
       "correctIndex": 0,
       "hint": "Vaata renderTodos() algust – mida tehakse list.innerHTML-iga?",
@@ -215,10 +215,10 @@
       "difficulty": "medium",
       "question": "Miks kasutab rakendus `document.createElement()` ülesannete kuvamiseks, mitte innerHTML-i?",
       "options": [
-        "createElement on kiirem kui innerHTML",
-        "innerHTML ei tööta li-elementidega",
+        "createElement on kiirem, sest see ei parsi HTML-stringi",
+        "innerHTML ei tööta dünaamiliselt loodud elementidega",
         "createElement'iga saab sündmused lisada enne DOM-i lisamist",
-        "Sest CSS ei toeta innerHTML-i"
+        "Sest CSS ei toeta innerHTML kaudu lisatud elemendisündmusi"
       ],
       "correctIndex": 2,
       "hint": "Milleks on vaja töötavaid sündmuste kuulajaid igale ülesande elemendile?",
@@ -229,9 +229,9 @@
       "difficulty": "medium",
       "question": "Mida kontrollib `if (!text)` tühja sisendi blokeerimiseks?",
       "options": [
-        "Kas tekst on täpselt null",
-        "Kas tekst on undefined",
-        "Kas tekst sisaldab tühikuid",
+        "Kas tekst on täpselt null, mitte undefined ega NaN",
+        "Kas tekst on undefined, sest sisend pole veel täidetud",
+        "Kas tekst sisaldab ainult tühikuid ja muid whitespace-märke",
         "Kas tekst on falsy – tühi string, null, 0 vms"
       ],
       "correctIndex": 3,
@@ -259,8 +259,8 @@
       "options": [
         "localStorage vajab indeksit kirje leidmiseks",
         "Brauser nõuab indeksit DOM-elementide kustutamiseks",
-        "splice() eemaldab elemendi täpselt antud indeksi positsioonilt",
-        "Indeks on vajalik JSON.stringify() jaoks"
+        "splice() eemaldab täpselt 1 elemendi antud indeksilt",
+        "Indeks on JSON.stringify() jaoks serialiseerimise algpunkt"
       ],
       "correctIndex": 2,
       "hint": "splice(index, 1) eemaldab elemendi konkreetselt positsioonilt.",
@@ -271,10 +271,10 @@
       "difficulty": "medium",
       "question": "Miks kasutatakse `keydown` sündmust `keypress` asemel Enter-klahvi kuulamiseks?",
       "options": [
-        "keypress on vananenud ja ei toeta kõiki klahve kõigis brauserites",
-        "keydown töötab kiiremini",
-        "keypress ei tunnista Enter-klahvi",
-        "Pole vahet, mõlemad töötavad identotselt"
+        "keypress on vananenud ega toeta kõiki klahve kõigis brauserites",
+        "keydown käivitub kiiremini tänu madalamale sündmusekihile",
+        "keypress ei tunnista Enter-klahvi ega funktsionaalseid klahve",
+        "Pole vahet, mõlemad töötavad täpselt identotselt kõigil platvormidel"
       ],
       "correctIndex": 0,
       "hint": "Brauserstandard on arenenud – millised sündmused on soovitatud tänapäeval?",
@@ -313,10 +313,10 @@
       "difficulty": "hard",
       "question": "Miks on hea praktika anda ülesannetele unikaalne ID (nt UUID), mitte kasutada massiivi indeksit?",
       "options": [
-        "Indeks muutub kustutamisel, UUID on alati stabiilne identifikaator",
-        "UUID-d mahuvad localStorage'i väiksemana",
-        "UUID on JavaScripti sisseehitatud standard",
-        "Indeksid on ainult 0 kuni 9"
+        "Indeks nihkub kustutamisel, UUID on püsiv identifikaator",
+        "UUID-d mahuvad localStorage'i kompaktsemalt ja väiksemana",
+        "UUID on JavaScripti ES6 standardiga lisatud sisseehitatud tüüp",
+        "Massiivi indeksid on piiratud vahemikuga 0 kuni 9"
       ],
       "correctIndex": 0,
       "hint": "Mis juhtub ülesandega indeksil 3, kui kustutame ülesande indeksil 1?",
@@ -327,10 +327,10 @@
       "difficulty": "hard",
       "question": "Mis on sündmuste delegatsioon (event delegation) ja millal oleks see kasulik selles rakenduses?",
       "options": [
-        "Üks kuulaja vanemel, mis käsitleb laste sündmusi bubbling kaudu",
-        "Sündmuste saatmine teisele brauserile",
-        "Sündmuste salvestamine localStorage'i",
-        "Sündmuste kustutamine pärast käsitlemist"
+        "Üks kuulaja vanemel, mis käsitleb lapselementide sündmusi",
+        "Sündmuste saatmine teisele brauseriaknale XPC-protokolli kaudu",
+        "Sündmuste salvestamine localStorage'i hilisemaks töötlemiseks",
+        "Sündmuste automaatne kustutamine pärast esimest käsitlemist"
       ],
       "correctIndex": 0,
       "hint": "Iga ülesande jaoks eraldi addEventListener vs üks kuulaja kogu nimekirjale.",
@@ -341,10 +341,10 @@
       "difficulty": "hard",
       "question": "Kuidas implementeerida undo-funktsioon (viimase kustutuse tühistamine)?",
       "options": [
-        "localStorage.undo() meetodi abil",
-        "Ctrl+Z töötab automaatselt localStorage'iga",
-        "Salvestades kustutatud ülesande session cookie'sse",
-        "Salvestades eelmised seisundid ajaloomassiivi ja taastades viimase"
+        "localStorage.undo() meetodi abil eelmisele seisundile naasta",
+        "Ctrl+Z töötab automaatselt localStorage'iga ilma seadistuseta",
+        "Salvestades kustutatud ülesande brauseri session cookie'sse",
+        "Salvestades eelmised seisundid massiivi ja taastades viimase"
       ],
       "correctIndex": 3,
       "hint": "Undo vajab 'ajalugu' – kuidas mäletada, milline seisund oli enne?",
@@ -355,10 +355,10 @@
       "difficulty": "hard",
       "question": "Milline XSS-risk esineb selles rakenduses ja kuidas seda leevendada?",
       "options": [
-        "XSS pole võimalik, kuna andmed on localStorage'is",
-        "innerHTML parsib `<script>` koodina; textContent kuvab seda tekstina",
-        "XSS on ainult serveri poolne risk",
-        "localStorage krüpteerib andmed automaatselt"
+        "XSS pole võimalik, kuna localStorage krüpteerib kõik andmed",
+        "innerHTML parsib sisu HTML-ina, textContent kuvab literaalselt",
+        "XSS on ainult serveri poolne risk ega puuduta klientkoodi",
+        "localStorage krüpteerib andmed AES-256 algoritmi abil"
       ],
       "correctIndex": 1,
       "hint": "Vaata, kuidas span.textContent = todo.text erineb span.innerHTML = todo.text käitumisest.",
@@ -383,10 +383,10 @@
       "difficulty": "hard",
       "question": "Mis on 'Single Source of Truth' põhimõte ja kuidas see rakenduses väljendub?",
       "options": [
-        "Kood peab olema ühes failis",
-        "Andmed kopeeritakse kolme eri kohta varukoopiana",
-        "localStorage on ainus andmeallikas – UI renderdatakse alati sealt",
-        "Üks arendaja vastutab andmemudeli eest"
+        "Kood peab olema ühes failis järjepideva hooldatavuse huvides",
+        "Andmed kopeeritakse kolme eri kohta varukoopiana turvalisuse jaoks",
+        "localStorage on ainus andmeallikas – UI renderdatakse sealt",
+        "Üks arendaja vastutab andmemudeli ja äriloogika eest"
       ],
       "correctIndex": 2,
       "hint": "Vaata, et iga funktsioon teeb loadTodos() ja salvestab saveTodos() – miks mitte hoides todos muutujat?",
@@ -397,10 +397,10 @@
       "difficulty": "hard",
       "question": "Kuidas käsitleda olukorda, kus `JSON.parse()` ebaõnnestub korrumpeerunud localStorage andmetega?",
       "options": [
-        "Kasutada try-catch JSON.parse() ümber ja taastada tühi massiiv",
-        "JSON.parse() ei viska kunagi erindeid",
-        "Kustutada localStorage enne iga kasutust",
-        "Kasutada JSON.parseStrict() meetodit"
+        "Pakkida JSON.parse() try-catch-iga ja taastada tühi massiiv",
+        "JSON.parse() ei viska kunagi erindeid, seega pole kaitse vajalik",
+        "Kustutada localStorage täielikult enne andmete iga kasutamist",
+        "Kasutada JSON.parseStrict() meetodit, mis valideerib eelnevalt"
       ],
       "correctIndex": 0,
       "hint": "Mis juhtub, kui localStorage sisaldab vigast JSON-i – viskab JSON.parse() erindi?",
